@@ -1,0 +1,116 @@
+import gradio as gr
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+
+from src.data_loader import load_medals
+from src.tab_athletes import build_athletes_tab
+
+medals = load_medals()
+
+COUNTRIES = sorted(medals["country"].dropna().unique())
+SPORTS = sorted(medals["discipline"].dropna().unique())
+MEDAL_TYPES = sorted(medals["medal_type"].dropna().unique())
+MEDAL_COLORS = {"Gold Medal": "#FFD700", "Silver Medal": "#C0C0C0", "Bronze Medal": "#CD7F32"}
+
+
+def filter_medals(countries, sports, medal_types):
+    """Empty selection = no filter on that dimension."""
+    df = medals
+    if countries:
+        df = df[df["country"].isin(countries)]
+    if sports:
+        df = df[df["discipline"].isin(sports)]
+    if medal_types:
+        df = df[df["medal_type"].isin(medal_types)]
+    return df
+
+
+def empty_fig(title="No data for this selection"):
+    fig = go.Figure()
+    fig.update_layout(title=title)
+    return fig
+
+
+def update_overview(countries, sports, medal_types):
+    df = filter_medals(countries, sports, medal_types)
+    if df.empty:
+        return 0, 0, 0, 0, empty_fig(), empty_fig()
+
+    donut = px.pie(df, names="medal_type", hole=0.45, title="Medal distribution",
+                   color="medal_type", color_discrete_map=MEDAL_COLORS)
+    top10 = (df.groupby("country").size().reset_index(name="medals")
+             .sort_values("medals", ascending=False).head(10))
+    bar = px.bar(top10, x="country", y="medals", title="Top 10 countries")
+    return (len(df), df["country"].nunique(), df["discipline"].nunique(),
+            df["event"].nunique(), donut, bar)
+
+
+def update_global(countries, sports, medal_types):
+    df = filter_medals(countries, sports, medal_types)
+    if df.empty:
+        return empty_fig(), empty_fig(), empty_fig()
+
+    # 1. Map (medals without a country, e.g. AIN/EOR, cannot be placed)
+    by_country = (df.dropna(subset=["iso3"]).groupby(["country", "iso3"])
+                  .size().reset_index(name="medals"))
+    world = px.choropleth(by_country, locations="iso3", color="medals",
+                          hover_name="country", title="Medals by country")
+
+    # 2. Hierarchy: continent > country > sport > medal type
+    hier = (df.groupby(["continent", "country", "discipline", "medal_type"])
+            .size().reset_index(name="medals"))
+    sun = px.sunburst(hier, path=["continent", "country", "discipline", "medal_type"],
+                      values="medals", title="Medal hierarchy")
+
+    # 3. Grouped bars: gold/silver/bronze for the top 10 countries
+    top = df.groupby("country").size().nlargest(10).index
+    g = (df[df["country"].isin(top)].groupby(["country", "medal_type"])
+         .size().reset_index(name="medals"))
+    grouped = px.bar(g, x="country", y="medals", color="medal_type", barmode="group",
+                     color_discrete_map=MEDAL_COLORS, title="Medals by type, top 10")
+    return world, sun, grouped
+
+
+with gr.Blocks(title="Paris 2024 Olympic Analytics & AI") as demo:
+    gr.Markdown("# 🏅 Paris 2024 Olympic Analytics & AI")
+
+    with gr.Row():
+        f_country = gr.Dropdown(COUNTRIES, multiselect=True, label="Country")
+        f_sport = gr.Dropdown(SPORTS, multiselect=True, label="Sport")
+        f_medal = gr.CheckboxGroup(MEDAL_TYPES, value=MEDAL_TYPES, label="Medal type")
+    filters = [f_country, f_sport, f_medal]
+
+    with gr.Tab("Overview"):
+        with gr.Row():
+            k_medals = gr.Number(label="Medals")
+            k_countries = gr.Number(label="Countries with medals")
+            k_sports = gr.Number(label="Sports")
+            k_events = gr.Number(label="Events")
+        with gr.Row():
+            donut_plot = gr.Plot()
+            bar_plot = gr.Plot()
+
+    with gr.Tab("Global Analysis"):
+        map_plot = gr.Plot()
+        with gr.Row():
+            sun_plot = gr.Plot()
+            grouped_plot = gr.Plot()
+
+    with gr.Tab("Athletes"):
+        build_athletes_tab(filters)
+    with gr.Tab("Competition Arena"):
+        gr.Markdown("Coming soon")
+    with gr.Tab("AI Prediction"):
+        gr.Markdown("Coming soon")
+
+    overview_out = [k_medals, k_countries, k_sports, k_events, donut_plot, bar_plot]
+    global_out = [map_plot, sun_plot, grouped_plot]
+    for f in filters:
+        f.change(update_overview, filters, overview_out)
+        f.change(update_global, filters, global_out)
+    demo.load(update_overview, filters, overview_out)
+    demo.load(update_global, filters, global_out)
+
+if __name__ == "__main__":
+    demo.launch()
