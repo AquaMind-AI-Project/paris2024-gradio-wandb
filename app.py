@@ -4,6 +4,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 from src.data_loader import load_medals
+from src.tab_arena import build_arena_tab
 from src.tab_athletes import build_athletes_tab
 
 medals = load_medals()
@@ -100,7 +101,7 @@ with gr.Blocks(title="Paris 2024 Olympic Analytics & AI") as demo:
     with gr.Tab("Athletes"):
         build_athletes_tab(filters)
     with gr.Tab("Competition Arena"):
-        gr.Markdown("Coming soon")
+        build_arena_tab(filters)
     with gr.Tab("AI Prediction"):
         gr.Markdown("Coming soon")
 

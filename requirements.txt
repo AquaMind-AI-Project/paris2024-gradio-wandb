@@ -5,3 +5,4 @@ plotly
 scikit-learn
 wandb
 python-dotenv
+pycountry-convert

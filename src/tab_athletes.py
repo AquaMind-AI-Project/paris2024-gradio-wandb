@@ -26,13 +26,20 @@ NOT_AVAILABLE = "Not available"
 # Data
 # --------------------------------------------------------------------------
 def _parse_disciplines(value):
-    """The column stores text like "['Wrestling']": turn it into a real list."""
-    if isinstance(value, str) and value.startswith("["):
-        try:
-            return [str(d) for d in ast.literal_eval(value)]
-        except (ValueError, SyntaxError):
-            return []
-    return [value] if isinstance(value, str) else []
+    """The column stores text like "['Wrestling']": turn it into a real list.
+
+    A few rows have no quotes ("[Athletics]"); those are read by the fallback.
+    """
+    if not isinstance(value, str):
+        return []
+    try:
+        result = ast.literal_eval(value)
+        items = list(result) if isinstance(result, (list, tuple)) else [result]
+        return [str(x) for x in items if x is not None]
+    except (ValueError, SyntaxError):
+        cleaned = value.strip("[]").replace("'", "").replace('"', "")
+        parts = [p.strip() for p in cleaned.split(",")]
+        return [p for p in parts if p and p.lower() not in ("nan", "none")]
 
 
 def _load():
@@ -112,7 +119,7 @@ def make_card(code):
 
     initials = "".join(w[0] for w in str(r["name"]).replace(",", " ").split()[:2]).upper()
     sports = ", ".join(r["disciplines_list"])
-    age = f"{r['age']:.0f}" if pd.notna(r["age"]) else None
+    age = str(int(r["age"])) if pd.notna(r["age"]) else None  # completed years, not rounded
     born = r["birth_date"].strftime("%d %b %Y") if pd.notna(r["birth_date"]) else None
     height = f"{r['height']:.0f} cm" if pd.notna(r["height"]) else None
     coach = _clean_text(r.get("coach"))
