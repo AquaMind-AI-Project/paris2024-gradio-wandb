@@ -162,18 +162,37 @@ def _get_run():
     return _run or None
 
 
+_live_predictions = []
+
+
+_live_predictions = []
+
+
 def log_event(data):
     run = _get_run()
     if run is None:
         return False
     try:
         with _run_lock:
+            if "prediction" in data:
+                _live_predictions.append(data["prediction"])
+                fig = go.Figure()
+                for name, values in [("All athletes", REFERENCE),
+                                     ("Live queries", _live_predictions)]:
+                    fig.add_histogram(
+                        x=values, name=name, opacity=0.6,
+                        histnorm="percent",
+                        xbins=dict(start=0, end=1, size=0.05))
+                fig.update_layout(
+                    barmode="overlay",
+                    xaxis_title="Predicted chance of a medal",
+                    yaxis_title="Share of predictions (%)")
+                data = {**data, "drift/reference_vs_live": fig}
             run.log(data)
         return True
     except Exception as error:
         print("[AI tab] could not log to W&B:", error)
         return False
-
 
 # --------------------------------------------------------------------------
 # The prediction
