@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from src.data_loader import load_medals
 from src.tab_ai import build_ai_tab
 from src.tab_arena import build_arena_tab
-from src.tab_athletes import build_athletes_tab
+from src.tab_athletes import build_athletes_tab, filter_athletes
 
 medals = load_medals()
 
@@ -36,16 +36,17 @@ def empty_fig(title="No data for this selection"):
 
 def update_overview(countries, sports, medal_types):
     df = filter_medals(countries, sports, medal_types)
+    n_athletes = len(filter_athletes(countries, sports, medal_types))
     if df.empty:
-        return 0, 0, 0, 0, empty_fig(), empty_fig()
+        return n_athletes, 0, 0, 0, 0, empty_fig(), empty_fig()
 
     donut = px.pie(df, names="medal_type", hole=0.45, title="Medal distribution",
                    color="medal_type", color_discrete_map=MEDAL_COLORS)
     top10 = (df.groupby("country").size().reset_index(name="medals")
              .sort_values("medals", ascending=False).head(10))
     bar = px.bar(top10, x="country", y="medals", title="Top 10 countries")
-    return (len(df), df["country"].nunique(), df["discipline"].nunique(),
-            df["event"].nunique(), donut, bar)
+    return (n_athletes, len(df), df["country"].nunique(), df["discipline"].nunique(),
+                        df["event"].nunique(), donut, bar)
 
 
 def update_global(countries, sports, medal_types):
@@ -86,6 +87,7 @@ with gr.Blocks(title="Paris 2024 Olympic Analytics & AI") as demo:
     with gr.Tab("Overview"):
         with gr.Row():
             k_medals = gr.Number(label="Medals")
+            k_athletes = gr.Number(label="Athletes")
             k_countries = gr.Number(label="Countries with medals")
             k_sports = gr.Number(label="Sports")
             k_events = gr.Number(label="Events")
@@ -106,7 +108,7 @@ with gr.Blocks(title="Paris 2024 Olympic Analytics & AI") as demo:
     with gr.Tab("AI Prediction"):
         build_ai_tab()
 
-    overview_out = [k_medals, k_countries, k_sports, k_events, donut_plot, bar_plot]
+    overview_out = [k_athletes, k_medals, k_countries, k_sports, k_events, donut_plot, bar_plot]
     global_out = [map_plot, sun_plot, grouped_plot]
     for f in filters:
         f.change(update_overview, filters, overview_out)

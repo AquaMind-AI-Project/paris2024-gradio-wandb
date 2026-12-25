@@ -49,6 +49,7 @@ def _load():
 
     # 0 means "unknown" in this dataset, so it becomes a real missing value
     athletes["height"] = athletes["height"].replace(0, np.nan)
+    athletes["weight"] = athletes["weight"].replace(0, np.nan)
 
     athletes["birth_date"] = pd.to_datetime(athletes["birth_date"], errors="coerce")
     athletes["age"] = (OPENING_CEREMONY - athletes["birth_date"]).dt.days / 365.25
@@ -122,6 +123,7 @@ def make_card(code):
     age = str(int(r["age"])) if pd.notna(r["age"]) else None  # completed years, not rounded
     born = r["birth_date"].strftime("%d %b %Y") if pd.notna(r["birth_date"]) else None
     height = f"{r['height']:.0f} cm" if pd.notna(r["height"]) else None
+    weight = f"{r['weight']:.0f} kg" if pd.notna(r["weight"]) else None
     coach = _clean_text(r.get("coach"))
 
     medals = None
@@ -136,6 +138,7 @@ def make_card(code):
         ("Age", na(age)),
         ("Born", na(born)),
         ("Height", na(height)),
+        ("Weight", na(weight)),
         ("Coach", na(coach)),
         ("Medals", medals or "No medal"),
     ]
