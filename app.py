@@ -7,6 +7,14 @@ from src.data_loader import load_medals
 from src.tab_ai import build_ai_tab
 from src.tab_arena import build_arena_tab
 from src.tab_athletes import build_athletes_tab, filter_athletes
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_stub():
+        return None
+except ImportError:
+    pass  # running on your own computer
 
 medals = load_medals()
 

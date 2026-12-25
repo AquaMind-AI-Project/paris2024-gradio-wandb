@@ -1,3 +1,19 @@
+---
+title: Paris 2024 Olympics
+sdk: gradio
+sdk_version: 6.33.0
+python_version: '3.12'
+app_file: app.py
+---
+
+---
+title: Paris 2024 Olympics
+sdk: gradio
+sdk_version: 6.33.0
+python_version: "3.12"
+app_file: app.py
+---
+
 # Paris 2024 Olympic Analytics & AI
 
 A Gradio dashboard for the Paris 2024 Olympic Summer Games, with a medal
@@ -50,3 +66,4 @@ It describes the Paris 2024 Games and is not a forecast of future Games.
 
 - [W&B project](https://forge.coreweave.com/wandb/alaamohammedseghir-higher-school/paris2024-olympics)
 - [Dataset](https://www.kaggle.com/datasets/piterfm/paris-2024-olympic-summer-games)
+- [Live app](https://huggingface.co/spaces/alaaeddinem/paris2024-olympics)
