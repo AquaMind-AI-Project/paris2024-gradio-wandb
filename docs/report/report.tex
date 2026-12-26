@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{report}
+
+% ---------------------------------------------------------------- packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm,headheight=14pt,headsep=0.55cm,footskip=1.1cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- palette
+\definecolor{navy}{HTML}{1B365D}
+
+% ---------------------------------------------------------------- page style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\itshape SEDS Team Project --- Paris 2024 Olympic Analytics \& AI}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ---------------------------------------------------------------- typography
+\linespread{1.10}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\titleformat{\chapter}[display]
+  {\normalfont\color{navy}}
+  {\fontsize{16}{19}\selectfont Chapter \thechapter}
+  {0.8em}
+  {\fontsize{21}{25}\selectfont\raggedright}
+\titlespacing*{\chapter}{0pt}{-18pt}{1.3em}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{navy}}
+  {\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{navy}}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.4em}
+
+% ---------------------------------------------------------------- lists
+\setlist[itemize]{nosep,leftmargin=1.4em,topsep=0.35em}
+\setlist[enumerate]{nosep,leftmargin=1.6em,topsep=0.35em}
+
+% ---------------------------------------------------------------- tables and captions
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{#1}}
+\urlstyle{same}
+\captionsetup{font=small,labelfont={bf,color=navy},justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{position=top}
+
+% ---------------------------------------------------------------- TOC styling
+\setcounter{tocdepth}{1}
+\setlength{\cftbeforechapskip}{1.5pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforefigskip}{0pt}
+\setlength{\cftbeforetabskip}{0pt}
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{navy}}
+\renewcommand{\cftloftitlefont}{\normalsize\bfseries\color{navy}}
+\renewcommand{\cftlottitlefont}{\normalsize\bfseries\color{navy}}
+\setlength{\cftafterloftitleskip}{4pt}
+\setlength{\cftafterlottitleskip}{4pt}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+
+\begin{document}
+
+% ================================================================ COVER
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+
+  {\small People's Democratic Republic of Algeria}\\[0.1cm]
+  {\small Ministry of Higher Education and Scientific Research}\\[0.45cm]
+
+  \includegraphics[width=2.2cm]{figures/esi_sba_logo.png}\\[0.2cm]
+  {\large École Nationale Supérieure d'Informatique Sidi-Bel-Abbès}\\[0.05cm]
+  {\small Higher School of Computer Science}
+
+  \vspace{0.5cm}
+  \rule{\textwidth}{0.4pt}
+  \vspace{0.5cm}
+
+  {\color{navy}\fontsize{23}{27}\selectfont\scshape SEDS Team Project\par}
+  \vspace{0.3cm}
+  {\fontsize{14}{18}\selectfont\itshape
+   Paris 2024 Olympic Analytics \& AI\\
+   A Gradio Dashboard with Medal Prediction and W\&B Monitoring\par}
+
+  \vspace{0.5cm}
+  \rule{\textwidth}{0.4pt}
+  \vspace{0.7cm}
+
+  {\small
+   \textbf{Course:} SEDS (2026--2027)\\[0.25cm]
+   \textbf{Team members:} Nefsi Abdelouahab, Mohammed Seghir Alaeddine, Achir Amine\\[0.25cm]
+   \textbf{Repository:} \url{https://github.com/AquaMind-AI-Project/paris2024-gradio-wandb}\\[0.25cm]
+   \textbf{Live application:} \url{https://huggingface.co/spaces/alaaeddinem/paris2024-olympics}\par}
+
+  \vfill
+  {\large Academic Year 2026/2027\par}
+  \vspace{0.15cm}
+\end{titlepage}
+
+% ================================================================ FRONT MATTER
+\pagenumbering{roman}
+
+\tableofcontents
+\vspace{1.2em}
+{\footnotesize
+\listoffigures
+\vspace{0.6em}
+\listoftables}
+\clearpage
+
+% ================================================================ BODY
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+This project builds a complete data application on the Paris 2024 Olympic Games. It covers the whole path from raw files to a deployed product: data cleaning, interactive analytics, a machine learning model with explained predictions, experiment tracking, and monitoring of the live application.
+
+The application is written with Gradio \cite{gradio} and has five tabs. Four of them describe the Games: key figures, geography of the medals, athletes, and competition schedule. The fifth estimates an athlete's chance of winning a medal and explains the estimate. Weights \& Biases (W\&B) \cite{wandb} records the experiments, stores the dataset and the model, and receives the predictions made in the application.
+
+Table~\ref{tab:coverage} links each requirement of the assignment to the part of the project that answers it.
+
+\begin{table}[H]
+\centering
+\caption{Requirements of the assignment and where they are met.}
+\label{tab:coverage}
+\small
+\begin{tabularx}{\textwidth}{L{4.1cm} Y L{3.6cm}}
+\toprule
+Requirement & Answer & Location \\
+\midrule
+Global filters & Country, sport and medal type, applied to the four analytical tabs & \texttt{app.py} \\
+Overview & Five key figures, medal donut, top 10 countries & \texttt{app.py} \\
+Global analysis & World map, medal hierarchy, grouped bars & \texttt{app.py} \\
+Athletes & Search, profile card with photo, age and gender charts & \texttt{src/tab\_athletes.py} \\
+Arena and schedule & Two timelines and a venue map & \texttt{src/tab\_arena.py} \\
+AI tab & Custom inputs, probability, explanation, user feedback & \texttt{src/tab\_ai.py} \\
+Experiment tracking & 81 runs, including two sweeps of 25 runs & Training notebook \\
+Artifacts and registry & Versioned dataset and model & Notebook, \texttt{src/register.py} \\
+Live monitoring & Predictions, latency, feedback, distribution shift & \texttt{src/tab\_ai.py} \\
+Deployment & Public application on Hugging Face Spaces & Link on the cover \\
+Video demo & Walk-through of all parts, 3 min 43 s & \texttt{docs/demo\_video.mp4} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Data}
+
+\section{Source}
+
+The data is the public Kaggle dataset \emph{Paris 2024 Olympic Summer Games} \cite{kaggle}. Table~\ref{tab:files} lists the files used by the application.
+
+\begin{table}[H]
+\centering
+\caption{Files used from the dataset.}
+\label{tab:files}
+\small
+\begin{tabularx}{\textwidth}{L{3.4cm} r Y}
+\toprule
+File & Rows & Use \\
+\midrule
+\texttt{athletes.csv} & 11,113 & Profile cards, age and gender charts, model inputs \\
+\texttt{medallists.csv} & 2,315 & Which athletes won a medal (the model's target) \\
+\texttt{medals.csv} & 1,044 & Medal counts, one row per medal \\
+\texttt{schedules.csv} & 3,895 & Timelines and number of sessions per venue \\
+\texttt{results/} (45 files) & -- & Which country entered which event \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quality problems and decisions}
+
+The exploration notebook showed several problems that would have given wrong results without any error message.
+
+\begin{itemize}
+  \item \textbf{Zero means unknown.} Height is 0 for 54\% of athletes and weight for 97\%. Both are turned into missing values. Weight is known almost only for rugby sevens players, so it is shown on the card but not used by the model.
+  \item \textbf{Olympic country codes are not ISO codes.} The map needs ISO codes, and 27 codes of the medal table differ. One case is silent: \texttt{BRN} is Bahrain for the Olympic Committee but Brunei in ISO. All codes are converted with a table that was checked against the country names.
+  \item \textbf{One venue, two names.} The schedule and the venue file spell 17 venues differently. A small alias file joins them, and a second file gives the coordinates.
+  \item \textbf{Event names repeat across sports.} ``Men's Team'' exists in several sports. Counting names gives 288 events, whereas counting pairs of sport and event gives 329, the real number.
+  \item \textbf{Medals without a country.} Six medals belong to neutral or refugee athletes. They are counted but cannot be placed on the map.
+\end{itemize}
+
+\section{Athlete photos}
+
+The dataset has no pictures. A script finds freely licensed photos on Wikimedia Commons \cite{commons} through Wikidata. A person is accepted only if the birth date is identical, at least two parts of the name agree, and nobody else fits. Group pictures and files without a known licence are left out. The result covers 5,310 of the 11,113 athletes (48\%), including 1,290 of the 2,054 medallists. Each card shows the author and the licence, and an athlete without a photo gets their initials.
+
+\chapter{The Application}
+
+\section{Structure}
+
+The file \texttt{app.py} builds the page, the three global filters and the first two tabs. Each of the other tabs has its own file in \texttt{src/} and receives the filters as an argument. A tab can therefore be changed without touching the others. Charts are drawn with Plotly \cite{plotly}, which makes them interactive.
+
+An empty filter means ``no restriction''. When a selection has no data, the charts say so instead of failing.
+
+\section{Overview}
+
+The first tab (Figure~\ref{fig:overview}) shows the number of medals, athletes, countries with medals, sports and events, then the medal distribution and the ten countries with the most medals.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/app_overview.png}
+  \caption{Overview tab without filters.}
+  \label{fig:overview}
+\end{figure}
+
+\section{Global analysis}
+
+The second tab (Figure~\ref{fig:global}) has a world map, a sunburst chart that goes from continent to country, sport and medal type, and grouped bars that compare gold, silver and bronze for the top ten countries.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/app_global.png}
+  \caption{Global Analysis tab: map, medal hierarchy and grouped bars.}
+  \label{fig:global}
+\end{figure}
+
+\section{Athletes}
+
+The user searches an athlete by name and gets a profile card (Figure~\ref{fig:athletes}). Violin plots and a donut show the ages and the gender balance of the athletes that match the filters.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/app_athletes.png}
+  \caption{Athletes tab: profile card, age distribution and gender distribution. Photo in the card: Sarah Ladot, CC BY-SA 4.0, Wikimedia Commons.}
+  \label{fig:athletes}
+\end{figure}
+
+\section{Competition arena}
+
+This tab shows when and where the competitions took place. A first timeline goes from the first to the last session of each sport (Figure~\ref{fig:arena}). A second one details a chosen day, venue by venue. A map places the venues (Figure~\ref{fig:venues}).
+
+A session has no country and no medal type, so these two filters go through the event of the session:
+
+\begin{itemize}
+  \item \emph{Country} keeps the events that the country entered, according to the results files.
+  \item \emph{Medal type} keeps the events where such a medal was won, by a selected country if there is one.
+\end{itemize}
+
+All sessions of a matching event are shown. Algeria, for example, gives 694 sessions in 15 sports. Algeria with gold medals only gives its two titles: women's 66~kg boxing and uneven bars.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/app_arena.png}
+  \caption{Arena tab filtered on Algeria: only the events that Algeria entered remain.}
+  \label{fig:arena}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/app_venues.png}
+  \caption{Venue map around Paris. The bubble size is the number of sessions. Map data: OpenStreetMap contributors.}
+  \label{fig:venues}
+\end{figure}
+
+\chapter{The Medal Prediction Model}
+\label{ch:model}
+
+\section{Problem and features}
+
+The task is a binary classification: did this athlete win at least one medal in Paris? The positive class has 2,054 athletes out of 11,113, or 18.5\%. The model uses five inputs that are known before the competition: age at the opening ceremony, gender, sport, country and height.
+
+The data is split into 8,890 training athletes and 2,223 test athletes, with the same share of medallists in both. All choices are made on the training part. The test part is used once, at the end.
+
+\section{Choice of the model}
+
+Four candidates were compared with 5-fold cross-validation on the training part (Table~\ref{tab:cv}). Accuracy is misleading here: always answering ``no medal'' already reaches 81.5\%. The comparison therefore relies on the ROC-AUC, which measures the ranking, and on the Brier score, which measures the quality of the probabilities (lower is better).
+
+\begin{table}[H]
+\centering
+\caption{Candidate models, 5-fold cross-validation on the training part.}
+\label{tab:cv}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Accuracy & Precision & Recall & ROC-AUC & Brier \\
+\midrule
+Always ``no medal'' & 0.815 & 0.000 & 0.000 & 0.500 & 0.185 \\
+Logistic regression & 0.816 & 0.527 & 0.085 & 0.736 & 0.134 \\
+Logistic regression, balanced & 0.668 & 0.322 & 0.719 & 0.738 & 0.207 \\
+\textbf{Gradient boosting} & \textbf{0.890} & \textbf{0.810} & \textbf{0.527} & \textbf{0.872} & \textbf{0.088} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gradient boosting is clearly ahead. It can learn combinations such as a country that is strong in one sport only, and it accepts missing heights without filling them. The implementation is the histogram-based one of scikit-learn \cite{sklearn}, inspired by LightGBM \cite{lightgbm}.
+
+\section{Tuning}
+
+Figure~\ref{fig:loss} shows the loss of the default model during training. The training loss keeps falling, while the validation loss is lowest at round 128 and then rises. The model overfits, so the learning rate, the size of the trees and the regularisation have to be chosen together.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\linewidth]{figures/loss_curves.pdf}
+  \caption{Log loss per boosting round (learning rate 0.1), from the W\&B run ``Gradient Boosting - loss curves''.}
+  \label{fig:loss}
+\end{figure}
+
+Two W\&B random sweeps of 25 runs each searched these settings and minimised the cross-validated log loss. The best run, \texttt{ruby-sweep-4}, reached 0.2996 with a learning rate of 0.0266, 300 rounds, 63 leaves, at least 20 athletes per leaf and an L2 penalty of 0.1.
+
+\section{Results on the test part}
+
+\begin{table}[H]
+\centering
+\caption{Final evaluation on 2,223 test athletes.}
+\label{tab:test}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & ROC-AUC & Brier & Log loss & Precision & Recall \\
+\midrule
+Always the average (18.5\%) & 0.500 & 0.151 & 0.479 & 0.000 & 0.000 \\
+Logistic regression & 0.759 & 0.131 & 0.414 & 0.560 & 0.114 \\
+Gradient boosting, default & 0.884 & 0.084 & 0.290 & 0.816 & 0.560 \\
+\textbf{Gradient boosting, tuned} & \textbf{0.892} & \textbf{0.082} & \textbf{0.281} & \textbf{0.812} & \textbf{0.557} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tuned model has the best ROC-AUC, Brier score and log loss (Table~\ref{tab:test}). The gain over the default settings is small. Figure~\ref{fig:calib} compares the predicted probabilities with reality: they agree within a few points in most groups, but are too high around 50\% and too low above 80\%.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.56\linewidth]{figures/calibration.pdf}
+  \caption{Predicted probability against the real share of medallists, in seven groups of test athletes.}
+  \label{fig:calib}
+\end{figure}
+
+\section{Does it work on teams it has never seen?}
+\label{sec:grouped}
+
+The split above is random, so an athlete's team-mates can be in the training part. In a team sport the whole team wins together, which makes the answer easy to recognise. A stricter cross-validation answers this question by keeping each team, defined as the same country, sport and gender, in a single fold (Table~\ref{tab:grouped}).
+
+\begin{table}[H]
+\centering
+\caption{5-fold cross-validation on all athletes, with random folds and with whole teams held out.}
+\label{tab:grouped}
+\small
+\begin{tabular}{lrr}
+\toprule
+Setting & ROC-AUC & Brier \\
+\midrule
+Model, random folds & 0.884 & 0.083 \\
+Model, whole teams held out & 0.639 & 0.160 \\
+Always the average & 0.500 & 0.151 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference is large. On unseen teams the model still ranks athletes better than chance, but its probabilities are slightly worse than always giving the average. It has mostly learned \emph{which teams won in Paris}. It is therefore a description of these Games and not a forecast of future ones. The application states this limit next to the prediction.
+
+\section{Explained predictions}
+
+The AI tab (Figure~\ref{fig:ai}) takes the five inputs and returns a probability with an explanation. The explanation uses Shapley values \cite{shapley}: the effect of each input is averaged over all the orders in which the inputs can be added. With five inputs there are only 32 combinations, so the values are computed exactly, against a reference group of 300 athletes. They add up to the difference between the prediction and the average prediction.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/app_ai.png}
+  \caption{AI tab: a 25-year-old woman in judo for France. Sport and country explain most of the estimate.}
+  \label{fig:ai}
+\end{figure}
+
+\chapter{Tracking and Monitoring}
+
+\section{Experiments and model versions}
+
+The W\&B project is public and holds 81 runs: model comparisons, loss curves, the two sweeps, the final evaluation, the registration of the model and the sessions of the live application. The raw data and the final model are stored as versioned artifacts. The model carries its features, settings, library version and test scores (Figure~\ref{fig:model}), so it can be reloaded and understood later. It is linked to the model registry with the alias \texttt{production}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/wandb_model.png}
+  \caption{Metadata stored with the model in W\&B.}
+  \label{fig:model}
+\end{figure}
+
+\section{Live monitoring}
+
+When logging is enabled, each session of the application opens a W\&B run. Every prediction sends its inputs, its probability and its latency, and the two feedback buttons send the opinion of the user (Figure~\ref{fig:live}). If W\&B cannot be reached, the application keeps working without logging.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/wandb_live.png}
+  \caption{Live run with seven predictions: probability, latency and feedback.}
+  \label{fig:live}
+\end{figure}
+
+To detect a distribution shift, the application also compares the live predictions with those of all athletes of the Games (Figure~\ref{fig:drift}). The live runs contain few queries so far, so this chart shows that the mechanism works but does not yet support a conclusion.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.46\linewidth]{figures/wandb_drift.png}
+  \caption{Drift chart in W\&B: predictions for all athletes and for live queries.}
+  \label{fig:drift}
+\end{figure}
+
+\chapter{Deployment and Checks}
+
+The application runs on Hugging Face Spaces. The following commands are used locally:
+
+\begin{itemize}
+  \item \texttt{pip install -r requirements.txt}, then \texttt{python app.py}, starts the application;
+  \item setting \texttt{LOG\_TO\_WANDB=1} beforehand enables the monitoring;
+  \item \texttt{python -m src.evaluate} runs the comparison of Section~\ref{sec:grouped};
+  \item \texttt{python -m src.fetch\_photos} rebuilds the photo table.
+\end{itemize}
+
+The following points were checked on the final version:
+
+\begin{itemize}
+  \item the application starts, and its Overview and prediction functions answer through the server;
+  \item the key figures match the source files, including 329 events;
+  \item the filters give correct results alone, combined and with empty selections, and each of the 206 countries has at least one session;
+  \item the Shapley values add up to the difference between the prediction and the average;
+  \item an impossible height is refused with a clear message;
+  \item maps, photos and charts display correctly in a browser.
+\end{itemize}
+
+\chapter{Limits and Future Work}
+
+\begin{itemize}
+  \item \textbf{Unseen teams.} The model does not generalise well to them (Section~\ref{sec:grouped}). Results of each country and sport from before 2024 would be the most useful addition, because they do not come from the Paris medals.
+  \item \textbf{Missing data.} Height is unknown for about half of the athletes, weight for almost all of them, and 52\% have no free photo.
+  \item \textbf{Monitoring.} More live queries are needed before the drift chart can be interpreted.
+  \item \textbf{External services.} Maps and photos need an internet connection and may take a few seconds to appear.
+\end{itemize}
+
+\chapter{Conclusion}
+
+The project delivers a working application that covers the Paris 2024 Games from four angles and adds an explained medal prediction, with its experiments, model versions and live use recorded in W\&B.
+
+The main lesson concerns evaluation. A random split gives a ROC-AUC of 0.892, which looks excellent. Holding out whole teams brings the cross-validated score down from 0.884 to 0.639 and shows what the model has really learned. Choosing a split that matches the intended use matters as much as choosing the model.
+
+% ================================================================ REFERENCES
+\begin{thebibliography}{9}
+\small
+\bibitem{kaggle} piterfm, \emph{Paris 2024 Olympic Summer Games}, Kaggle dataset. \url{https://www.kaggle.com/datasets/piterfm/paris-2024-olympic-summer-games}
+\bibitem{gradio} A. Abid et al., ``Gradio: Hassle-free sharing and testing of ML models in the wild'', arXiv:1906.02569, 2019.
+\bibitem{wandb} L. Biewald, ``Experiment tracking with Weights and Biases'', 2020. \url{https://www.wandb.com/}
+\bibitem{plotly} Plotly Technologies Inc., \emph{Collaborative data science}, 2015. \url{https://plot.ly}
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python'', \emph{Journal of Machine Learning Research}, 12, 2825--2830, 2011.
+\bibitem{lightgbm} G. Ke et al., ``LightGBM: A highly efficient gradient boosting decision tree'', \emph{Advances in Neural Information Processing Systems}, 30, 2017.
+\bibitem{shapley} L. S. Shapley, ``A value for n-person games'', \emph{Contributions to the Theory of Games}, 2, 307--317, 1953.
+\bibitem{commons} Wikimedia Commons, \url{https://commons.wikimedia.org}. Author and licence of each photo: \texttt{data/athlete\_photos.csv}.
+\end{thebibliography}
+
+\end{document}
