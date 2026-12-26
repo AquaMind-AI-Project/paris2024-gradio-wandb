@@ -11,6 +11,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 from src.data_loader import DATA_DIR, load_medals
+from src.tab_athletes import ALL_MEDAL_TYPES, ATHLETES
 
 COORDS_FILE = DATA_DIR.parent / "venues_coords.csv"
 ALIASES_FILE = DATA_DIR.parent / "venue_aliases.csv"
@@ -59,7 +60,26 @@ def _load():
     return schedules, coords
 
 
+def _load_entries():
+    """Which country entered which event: one row per (country, discipline, event)."""
+    cols = {"participant_country": "country", "discipline_name": "discipline",
+            "event_name": "event"}
+    files = sorted((DATA_DIR / "results").glob("*.csv"))
+    entries = pd.concat([pd.read_csv(f, usecols=list(cols)) for f in files]).rename(columns=cols)
+    # same country, cut differently in the two files
+    entries["country"] = entries["country"].replace("Centr Afric Rep", "Centr Afric Re")
+
+    # The gymnastics qualification covers all apparatus: its sessions are called "Men" and
+    # "Women", names that the results files do not use. Take these entries from the athletes.
+    gym = ATHLETES[ATHLETES["disciplines_list"].map(lambda d: "Artistic Gymnastics" in d)]
+    gym = pd.DataFrame({"country": gym["country"], "discipline": "Artistic Gymnastics",
+                        "event": gym["gender"].map({"Male": "Men", "Female": "Women"})})
+    return pd.concat([entries, gym]).dropna().drop_duplicates()
+
+
 SCHEDULES, COORDS = _load()
+ENTRIES = _load_entries()
+MEDALS = load_medals()
 DAYS = sorted(SCHEDULES["session_day"].unique())
 DAY_CHOICES = [(pd.Timestamp(d).strftime("%a %d %b"), d) for d in DAYS]
 BUSIEST_DAY = SCHEDULES["session_day"].value_counts().idxmax()
@@ -68,11 +88,27 @@ BUSIEST_DAY = SCHEDULES["session_day"].value_counts().idxmax()
 # --------------------------------------------------------------------------
 # Filter + charts
 # --------------------------------------------------------------------------
-def filter_sessions(sports):
-    """Only the Sport filter applies: sessions have no country or medal type."""
+def filter_sessions(countries, sports, medal_types):
+    """Empty selection = no filter on that dimension.
+
+    A session has no country and no medal type, so these two filters go through its event:
+      - country: events that at least one selected country entered,
+      - medal type (when it is a real restriction): events where such a medal was won,
+        by a selected country if there is one.
+    """
+    df = SCHEDULES
     if sports:
-        return SCHEDULES[SCHEDULES["discipline"].isin(sports)]
-    return SCHEDULES
+        df = df[df["discipline"].isin(sports)]
+    if medal_types and set(medal_types) != ALL_MEDAL_TYPES:
+        events = MEDALS[MEDALS["medal_type"].isin(medal_types)]
+    elif countries:
+        events = ENTRIES
+    else:
+        return df
+    if countries:
+        events = events[events["country"].isin(countries)]
+    keys = pd.MultiIndex.from_frame(events[["discipline", "event"]].drop_duplicates())
+    return df[pd.MultiIndex.from_frame(df[["discipline", "event"]]).isin(keys)]
 
 
 def _empty_fig(title="No data for this selection"):
@@ -142,8 +178,8 @@ def count_text(df):
             f"**{df['discipline'].nunique()}** sports")
 
 
-def refresh(sports, day, view):
-    df = filter_sessions(sports)
+def refresh(countries, sports, medal_types, day, view):
+    df = filter_sessions(countries, sports, medal_types)
     return count_text(df), sport_timeline(df), day_timeline(df, day), venue_map(df, view)
 
 
@@ -155,11 +191,10 @@ def build_arena_tab(filters):
 
     filters = [country_dropdown, sport_dropdown, medal_checkboxgroup]
     """
-    sport_filter = filters[1]
-    start = refresh([], BUSIEST_DAY, "Paris area")
+    start = refresh([], [], [], BUSIEST_DAY, "Paris area")
 
-    gr.Markdown("This tab reacts to the **Sport** filter only "
-                "(a schedule has no country or medal type). All times are Paris time.")
+    gr.Markdown("**Country** keeps the events that country entered, and **Medal type** the events "
+                "where it was won. All sessions of those events are shown, in Paris time.")
     count_md = gr.Markdown(start[0])
     timeline_plot = gr.Plot(start[1])
     with gr.Row():
@@ -168,7 +203,7 @@ def build_arena_tab(filters):
     day_plot = gr.Plot(start[2])
     map_plot = gr.Plot(start[3])
 
-    inputs = [sport_filter, day_dd, view_radio]
+    inputs = filters + [day_dd, view_radio]
     outputs = [count_md, timeline_plot, day_plot, map_plot]
     for comp in inputs:
         comp.change(refresh, inputs, outputs)
