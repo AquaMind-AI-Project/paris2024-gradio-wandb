@@ -4,6 +4,7 @@ Run from the project root:   python -m src.evaluate
 """
 import joblib
 from sklearn.base import clone
+from sklearn.dummy import DummyClassifier
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, cross_validate
 
 from src.tab_athletes import ATHLETES, MEDALLISTS
@@ -25,8 +26,12 @@ splits = {
     "random": (StratifiedKFold(5, shuffle=True, random_state=42), None),
     "grouped": (StratifiedGroupKFold(5, shuffle=True, random_state=42), groups),
 }
-for name, (cv, g) in splits.items():
-    s = cross_validate(clone(model), X, y, cv=cv, groups=g,
-                       scoring=["roc_auc", "neg_brier_score"])
-    print(f"{name:8s} ROC-AUC = {s['test_roc_auc'].mean():.3f}   "
-          f"Brier = {-s['test_neg_brier_score'].mean():.3f}")
+# "average" always answers the medal share of the training folds: the score to beat
+candidates = {"model": model, "average": DummyClassifier(strategy="prior")}
+
+for split, (cv, g) in splits.items():
+    for name, estimator in candidates.items():
+        s = cross_validate(clone(estimator), X, y, cv=cv, groups=g,
+                           scoring=["roc_auc", "neg_brier_score"])
+        print(f"{split:8s} {name:8s} ROC-AUC = {s['test_roc_auc'].mean():.3f}   "
+              f"Brier = {-s['test_neg_brier_score'].mean():.3f}")

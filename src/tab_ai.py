@@ -37,6 +37,8 @@ WANDB_PROJECT = os.getenv("WANDB_PROJECT", "paris2024-olympics")
 
 # Scores measured once on the held-out test part (see the W&B run "Final evaluation")
 MODEL_FACTS = {"roc_auc": 0.892, "brier": 0.082}
+# Cross-validation that keeps each team (country + sport + gender) in one fold: python -m src.evaluate
+GROUPED_FACTS = {"roc_auc": 0.639, "brier": 0.160, "baseline_brier": 0.151}
 
 
 # --------------------------------------------------------------------------
@@ -165,9 +167,6 @@ def _get_run():
 _live_predictions = []
 
 
-_live_predictions = []
-
-
 def log_event(data):
     run = _get_run()
     if run is None:
@@ -218,9 +217,10 @@ def _figure(x, phi):
     fig = go.Figure(go.Bar(
         x=values, y=labels, orientation="h",
         marker_color=["#2ca02c" if v > 0 else "#d62728" for v in values],
-        text=[f"{v:+.1f}" for v in values], textposition="outside"))
+        text=[f"{v:+.1f}" for v in values], textposition="outside", cliponaxis=False))
     fig.update_layout(
-        title="What pushes this estimate up (green) or down (red), compared with the average athlete",
+        title="What moves this estimate up (green) or down (red)<br>"
+              "<sup>compared with the average athlete</sup>",
         xaxis_title="Change in the chance of a medal (percentage points)",
         height=340, margin=dict(l=10, r=30, t=60, b=40))
     return fig
@@ -330,6 +330,12 @@ training part of the Paris 2024 data. On athletes it had never seen it reached a
 **these** Games. It is not a forecast of future Games. The probabilities are approximate: on
 test athletes they matched reality within a few points in most ranges, but were somewhat
 too high around 50% and too low above 80%.
+
+**Known limit.** Those scores come from a random split, where team-mates of a test athlete can
+be in the training part. When every team (country + sport + gender) is kept on one side only,
+the ROC-AUC falls to **{GROUPED_FACTS['roc_auc']}** and the Brier score rises to
+**{GROUPED_FACTS['brier']:.3f}**, no better than always answering the average
+({GROUPED_FACTS['baseline_brier']}). The model mostly recognises which teams won in Paris.
 
 **Why does the country weigh so much?** In team sports every team member is a medallist,
 so the model learns which country-and-sport pairs won medals in Paris.
