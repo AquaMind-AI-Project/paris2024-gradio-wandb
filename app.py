@@ -7,6 +7,7 @@ from src.data_loader import load_medals
 from src.tab_ai import build_ai_tab
 from src.tab_arena import build_arena_tab
 from src.tab_athletes import ATHLETES, build_athletes_tab, filter_athletes
+from src.tab_country_ai import build_country_ai_tab
 try:
     import spaces
 
@@ -84,8 +85,19 @@ def update_global(countries, sports, medal_types):
     top = df.groupby("country").size().nlargest(10).index
     g = (df[df["country"].isin(top)].groupby(["country", "medal_type"])
          .size().reset_index(name="medals"))
-    grouped = px.bar(g, x="country", y="medals", color="medal_type", barmode="group",
-                     color_discrete_map=MEDAL_COLORS, title="Medals by type, top 10")
+    grouped = px.bar(
+        g,
+        x="country",
+        y="medals",
+        color="medal_type",
+        barmode="group",
+        color_discrete_map=MEDAL_COLORS,
+        category_orders={
+            "country": list(top),
+            "medal_type": ["Gold Medal", "Silver Medal", "Bronze Medal"],
+        },
+        title="Medals by type, top 10",
+    )
     return world, sun, grouped
 
 
@@ -121,6 +133,8 @@ with gr.Blocks(title="Paris 2024 Olympic Analytics & AI") as demo:
         build_arena_tab(filters)
     with gr.Tab("AI Prediction"):
         build_ai_tab()
+    with gr.Tab("Country Medal Predictor"):
+        build_country_ai_tab()
 
     overview_out = [k_athletes, k_medals, k_countries, k_sports, k_events, donut_plot, bar_plot]
     global_out = [map_plot, sun_plot, grouped_plot]
