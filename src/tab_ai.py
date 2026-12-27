@@ -4,6 +4,7 @@ The user describes an athlete (age, gender, sport, country, optional height) and
   - the estimated probability of winning a medal at Paris 2024,
   - an explanation: how much each input pushes the estimate up or down
     (exact Shapley values, computed here without any extra library),
+  - a "what if" curve: the estimate when only the age or the height changes,
   - two feedback buttons.
 
 Every prediction and every feedback can be logged to Weights & Biases (latency,
@@ -254,6 +255,60 @@ def _parse_height(raw):
     return value, None
 
 
+WHAT_IF = {"Age": "age", "Height": "height"}
+MIN_KNOWN_HEIGHTS = 10         # below this, a height curve would have nothing to rely on
+WHAT_IF_NOTE = ("Only this input changes, the others stay as you entered them. The curve covers the "
+                "values seen in this sport and gender. **Sudden jumps are noise in the model**, "
+                "not a real effect of one more year or centimetre.")
+
+
+def what_if_curve(x, col):
+    """The estimate for each value of `col`, everything else being equal.
+
+    The values stay within what the data contains for this sport and gender (plus the
+    user's own value). Returns None when too few heights are known to draw a curve.
+    """
+    peers = TABLE.loc[(TABLE["sport"] == x["sport"]) & (TABLE["gender"] == x["gender"]), col].dropna()
+    if peers.empty or (col == "height" and len(peers) < MIN_KNOWN_HEIGHTS):
+        return None
+    step = 0.01 if col == "height" and HEIGHT_IN_METERS else 1.0
+    values = np.arange(np.ceil(peers.min() / step), np.floor(peers.max() / step) + 1) * step
+    if not pd.isna(x[col]):
+        values = np.union1d(values, [x[col]])
+    rows = pd.DataFrame([{**x, col: v} for v in values])[FEATURES]
+    return pd.DataFrame({"value": values, "chance": MODEL.predict_proba(rows)[:, 1] * 100})
+
+
+def what_if(choice, state):
+    """Figure for the last prediction. Empty until there is one."""
+    x = (state or {}).get("inputs")
+    if not x:
+        return _empty_fig()
+    col = WHAT_IF[choice]
+    curve = what_if_curve(x, col)
+    who = f"{x['sport']}, {x['gender']}, {COUNTRY_NAME.get(x['country_code'], x['country_code'])}"
+    if curve is None:
+        fig = _empty_fig()
+        fig.update_layout(title=f"No height curve: the data has almost no heights for<br>{x['sport']}, {x['gender']}")
+        return fig
+
+    unit = "years" if col == "age" else HEIGHT_UNIT
+    fig = go.Figure(go.Scatter(
+        x=curve["value"], y=curve["chance"], mode="lines", line=dict(width=2), showlegend=False,
+        hovertemplate=f"{choice}: %{{x:g}} {unit}<br>Chance: %{{y:.1f}}%<extra></extra>"))
+    if not pd.isna(x[col]):
+        mine = curve.loc[curve["value"] == x[col], "chance"].iloc[0]
+        fig.add_scatter(x=[x[col]], y=[mine], mode="markers", marker=dict(size=11, color="#E4570C"),
+                        cliponaxis=False, showlegend=False, hoverinfo="skip")
+        who += f"<br>Orange point: you entered {x[col]:g} ({mine:.1f}%)"
+    fig.update_layout(
+        title=f"What if the {choice.lower()} were different?<br><sup>{who}</sup>",
+        xaxis_title=f"{choice} ({unit})", yaxis_title="Chance of a medal (%)",
+        yaxis_range=[0, min(105, max(10, curve["chance"].max() * 1.1))],
+        height=360, margin=dict(l=10, r=30, t=85, b=40))
+    return fig
+
+
 def predict(age, gender, sport, country_code, height):
     if MODEL is None:
         return ("⚠️ The model file `models/medal_model.joblib` was not found. "
@@ -285,7 +340,7 @@ def predict(age, gender, sport, country_code, height):
     )
 
     query_id = uuid.uuid4().hex[:8]
-    state = {"query_id": query_id, "prediction": p, "feedback_given": False}
+    state = {"query_id": query_id, "prediction": p, "feedback_given": False, "inputs": x}
     record = {
         "query_id": query_id, "prediction": p,
         "latency_ms": (t1 - t0) * 1000, "explain_ms": (t2 - t1) * 1000,
@@ -376,6 +431,9 @@ def build_ai_tab():
         with gr.Column(scale=2):
             result = gr.Markdown("Press **Predict**.")
             chart = gr.Plot()
+            what_if_input = gr.Radio(list(WHAT_IF), value="Age", label="What if I change...")
+            what_if_chart = gr.Plot()
+            gr.Markdown(WHAT_IF_NOTE)
     with gr.Row():
         up = gr.Button("👍 Useful")
         down = gr.Button("👎 Not useful")
@@ -384,6 +442,8 @@ def build_ai_tab():
         gr.Markdown(ABOUT)
 
     go_button.click(predict, [age, gender, sport, country, height],
-                    [result, chart, state, feedback_status])
+                    [result, chart, state, feedback_status]
+                    ).then(what_if, [what_if_input, state], what_if_chart)
+    what_if_input.change(what_if, [what_if_input, state], what_if_chart)
     up.click(thumbs_up, state, [feedback_status, state])
     down.click(thumbs_down, state, [feedback_status, state])

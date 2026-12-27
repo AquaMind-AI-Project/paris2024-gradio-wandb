@@ -18,7 +18,7 @@ prediction model tracked and monitored with Weights & Biases.
 - Global analysis: world map, medal hierarchy and grouped bars
 - Athletes: search, profile card with photo, age and gender distributions
 - Competition arena: schedule timelines and venue map
-- AI prediction: medal probability, explanation and user feedback
+- AI prediction: medal probability, explanation, "what if" curve and user feedback
 
 ## Run locally
 
