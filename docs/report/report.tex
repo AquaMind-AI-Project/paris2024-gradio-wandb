@@ -147,9 +147,9 @@
 
 \chapter{Introduction}
 
-This project builds a complete data application on the Paris 2024 Olympic Games. It covers the whole path from raw files to a deployed product: data cleaning, interactive analytics, a machine learning model with explained predictions, experiment tracking, and monitoring of the live application.
+This project builds a complete data application on the Paris 2024 Olympic Games. It covers the whole path from raw files to a deployed product: data cleaning, interactive analytics, two machine learning models with explained predictions, experiment tracking, and monitoring of the live application.
 
-The application is written with Gradio \cite{gradio} and has five tabs. Four of them describe the Games: key figures, geography of the medals, athletes, and competition schedule. The fifth estimates an athlete's chance of winning a medal and explains the estimate. Weights \& Biases (W\&B) \cite{wandb} records the experiments, stores the dataset and the model, and receives the predictions made in the application.
+The application is written with Gradio \cite{gradio} and has six tabs. Four of them describe the Games: key figures, geography of the medals, athletes, and competition schedule. The fifth estimates an athlete's chance of winning a medal, and the sixth estimates the number of medals of a country. Both explain their estimate. Weights \& Biases (W\&B) \cite{wandb} records the experiments, stores the dataset and the models, and receives the predictions made in the application.
 
 Table~\ref{tab:coverage} links each requirement of the assignment to the part of the project that answers it.
 
@@ -158,7 +158,7 @@ Table~\ref{tab:coverage} links each requirement of the assignment to the part of
 \caption{Requirements of the assignment and where they are met.}
 \label{tab:coverage}
 \small
-\begin{tabularx}{\textwidth}{L{4.1cm} Y L{3.6cm}}
+\begin{tabularx}{\textwidth}{L{3.6cm} Y L{4.1cm}}
 \toprule
 Requirement & Answer & Location \\
 \midrule
@@ -167,12 +167,14 @@ Overview & Five key figures, medal donut, top 10 countries & \texttt{app.py} \\
 Global analysis & World map, medal hierarchy, grouped bars & \texttt{app.py} \\
 Athletes & Search, profile card with photo, age and gender charts & \texttt{src/tab\_athletes.py} \\
 Arena and schedule & Two timelines and a venue map & \texttt{src/tab\_arena.py} \\
-AI tab & Custom inputs, probability, explanation, user feedback & \texttt{src/tab\_ai.py} \\
-Experiment tracking & 81 runs, including two sweeps of 25 runs & Training notebook \\
+AI tab & Custom inputs, probability, explanation, ``what if'' curve, user feedback & \texttt{src/tab\_ai.py} \\
+Second model & Medals expected for a country, with explanation & \texttt{src/tab\_country\_ai.py} \\
+Experiment tracking & 81 runs for the athlete model, including two sweeps of 25 runs & Training notebook \\
 Artifacts and registry & Versioned dataset and model & Notebook, \texttt{src/register.py} \\
 Live monitoring & Predictions, latency, feedback, distribution shift & \texttt{src/tab\_ai.py} \\
+Automated tests & 32 tests, run by GitHub Actions & \texttt{tests/} \\
 Deployment & Public application on Hugging Face Spaces & Link on the cover \\
-Video demo & Walk-through of all parts, 3 min 43 s & \texttt{docs/demo\_video.mp4} \\
+Video demo & Walk-through of the first five tabs, 3 min 43 s & \texttt{docs/demo\_video.mp4} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -196,6 +198,8 @@ File & Rows & Use \\
 \texttt{medallists.csv} & 2,315 & Which athletes won a medal (the model's target) \\
 \texttt{medals.csv} & 1,044 & Medal counts, one row per medal \\
 \texttt{schedules.csv} & 3,895 & Timelines and number of sessions per venue \\
+\texttt{teams.csv} & 1,698 & Number of teams per country (country model) \\
+\texttt{coaches.csv} & 974 & Number of coaches per country (country model) \\
 \texttt{results/} (45 files) & -- & Which country entered which event \\
 \bottomrule
 \end{tabularx}
@@ -238,7 +242,7 @@ The first tab (Figure~\ref{fig:overview}) shows the number of medals, athletes, 
 
 \section{Global analysis}
 
-The second tab (Figure~\ref{fig:global}) has a world map, a sunburst chart that goes from continent to country, sport and medal type, and grouped bars that compare gold, silver and bronze for the top ten countries.
+The second tab (Figure~\ref{fig:global}) has a world map, a sunburst chart that goes from continent to country, sport and medal type, and grouped bars that compare gold, silver and bronze for the top ten countries, in order of total medals.
 
 \begin{figure}[H]
   \centering
@@ -285,7 +289,7 @@ All sessions of a matching event are shown. Algeria, for example, gives 694 sess
   \label{fig:venues}
 \end{figure}
 
-\chapter{The Medal Prediction Model}
+\chapter{The Athlete Medal Model}
 \label{ch:model}
 
 \section{Problem and features}
@@ -392,11 +396,110 @@ The AI tab (Figure~\ref{fig:ai}) takes the five inputs and returns a probability
   \label{fig:ai}
 \end{figure}
 
+\section{What if the age or the height were different?}
+\label{sec:whatif}
+
+After a prediction, a second chart shows how the estimate changes when only the age or the height changes, while the other inputs stay as entered (Figure~\ref{fig:whatif}). The curve covers only the values found in the data for the same sport and gender. For 60 of the 88 combinations of sport and gender, fewer than ten heights are known, and the application says so instead of drawing a height curve.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\linewidth]{figures/app_what_if.png}
+  \caption{``What if'' curve for the athlete of Figure~\ref{fig:ai}. The orange point is the age entered.}
+  \label{fig:whatif}
+\end{figure}
+
+The curve also exposes a weakness. In Figure~\ref{fig:whatif}, the estimate is 82\% at 18 years but about 53\% at 19. One more year cannot have such an effect: the model has followed individual athletes too closely. The text under the chart warns the user that sudden jumps are noise.
+
+\chapter{The Country Medal Model}
+\label{ch:country}
+
+\section{Problem and inputs}
+
+The second model works at the level of a delegation: how many medals does a country with this profile win? The table has one row for each of the 206 delegations, and the target is the total number of medals. The distribution is very uneven: 114 delegations won nothing, and the average is 5.1.
+
+Eight inputs describe a delegation: numbers of athletes, sports, events, teams and coaches, share of women, average age and spread of the ages.
+
+\section{Comparison of the models}
+
+Seven candidates were compared with 5-fold cross-validation (Table~\ref{tab:country}). The folds are stratified by medal level. The main scores are the mean absolute error (MAE) and the root mean squared error (RMSE), both in medals.
+
+\begin{table}[H]
+\centering
+\caption{Country model, 5-fold cross-validation on 206 delegations.}
+\label{tab:country}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & MAE & RMSE & $R^2$ & Spearman \\
+\midrule
+Always the average & 6.79 & 14.22 & $-0.003$ & 0.022 \\
+\textbf{Ridge, positive weights} & \textbf{2.77} & \textbf{7.69} & \textbf{0.707} & \textbf{0.816} \\
+Ridge & 2.71 & 7.58 & 0.715 & 0.750 \\
+Poisson regression & 3.09 & 7.44 & 0.726 & 0.763 \\
+Random forest & 2.40 & 7.09 & 0.751 & 0.789 \\
+Extra trees & 2.34 & 6.88 & 0.765 & 0.805 \\
+Gradient boosting & 2.62 & 7.09 & 0.751 & 0.746 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The application uses the ridge regression whose weights cannot be negative. The tree models have a lower error, but this model is easier to trust and to explain: a larger delegation never lowers the estimate, and each contribution can be read directly. Three points put its scores in perspective:
+
+\begin{itemize}
+  \item Always answering zero would already give an MAE of 5.07, because most delegations win nothing.
+  \item The error grows with the number of medals. It is 0.3 medals on average for delegations without a medal, but 14.8 for the 20 delegations with more than ten.
+  \item The regularisation was chosen on the same folds that give the scores, so they are slightly optimistic.
+\end{itemize}
+
+\section{The tab}
+
+The user loads one of the 206 delegations, changes its profile and gets the expected number of medals, with the contribution of each input (Figure~\ref{fig:country}). The model is linear, so each contribution is simply a weight multiplied by the distance from the average delegation. Five inputs have a weight above zero, led by the numbers of athletes, teams and events. The number of sports and the two age inputs have no effect.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/app_country.png}
+  \caption{Country tab with the profile of Algeria: 4.4 medals expected, 3 won.}
+  \label{fig:country}
+\end{figure}
+
+A second part compares each country with its expected number, computed when the country is not in the training folds (Figure~\ref{fig:gap}). The United States won 69 medals more than expected and Spain 42 fewer. The size of a delegation alone does not explain the strongest countries.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/app_country_gap.png}
+  \caption{Real against expected medals, and the largest differences.}
+  \label{fig:gap}
+\end{figure}
+
+\section{An input that did not measure what its name says}
+\label{sec:teams}
+
+A first version of the model had a much better score (Table~\ref{tab:teams}). Its weights showed why: the number of teams was the only input with a weight above zero, so the seven others had no effect.
+
+The cause was in the data. In \texttt{teams.csv}, 356 of the 1,698 rows are marked as not current. They are older line-ups, 259 of them in swimming, such as a United States relay with Michael Phelps. The United States had 171 rows but only 77 teams in Paris. The input mixed the size of the delegation with its past results.
+
+\begin{table}[H]
+\centering
+\caption{Ridge with positive weights, before and after the correction (same folds, regularisation chosen again).}
+\label{tab:teams}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Teams counted & MAE & RMSE & $R^2$ & Inputs used \\
+\midrule
+All rows (first version) & 2.21 & 4.93 & 0.879 & 1 of 8 \\
+Paris 2024 only (application) & 2.77 & 7.69 & 0.707 & 5 of 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corrected model has a lower score, but its inputs mean what they say. An automated test now checks the number of teams. The comparison also suggests that past results carry real information. They should enter the model as a separate, clearly named input.
+
 \chapter{Tracking and Monitoring}
 
 \section{Experiments and model versions}
 
-The W\&B project is public and holds 81 runs: model comparisons, loss curves, the two sweeps, the final evaluation, the registration of the model and the sessions of the live application. The raw data and the final model are stored as versioned artifacts. The model carries its features, settings, library version and test scores (Figure~\ref{fig:model}), so it can be reloaded and understood later. It is linked to the model registry with the alias \texttt{production}.
+The W\&B project of the athlete model is public and holds 81 runs: model comparisons, loss curves, the two sweeps, the final evaluation, the registration of the model and the sessions of the live application. The raw data and the final model are stored as versioned artifacts. The model carries its features, settings, library version and test scores (Figure~\ref{fig:model}), so it can be reloaded and understood later. It is linked to the model registry with the alias \texttt{production}. The country model has its own W\&B project, linked in the \texttt{README}. Its runs were recorded before the correction of Section~\ref{sec:teams}.
 
 \begin{figure}[H]
   \centering
@@ -433,8 +536,12 @@ The application runs on Hugging Face Spaces. The following commands are used loc
   \item \texttt{pip install -r requirements.txt}, then \texttt{python app.py}, starts the application;
   \item setting \texttt{LOG\_TO\_WANDB=1} beforehand enables the monitoring;
   \item \texttt{python -m src.evaluate} runs the comparison of Section~\ref{sec:grouped};
-  \item \texttt{python -m src.fetch\_photos} rebuilds the photo table.
+  \item \texttt{python -m src.train\_country\_model} trains the country model again;
+  \item \texttt{python -m src.fetch\_photos} rebuilds the photo table;
+  \item \texttt{python -m pytest} runs the tests.
 \end{itemize}
+
+GitHub Actions runs 32 automated tests on every push and every pull request. They cover the key figures, the filters, both models and the data files.
 
 The following points were checked on the final version:
 
@@ -442,7 +549,7 @@ The following points were checked on the final version:
   \item the application starts, and its Overview and prediction functions answer through the server;
   \item the key figures match the source files, including 329 events;
   \item the filters give correct results alone, combined and with empty selections, and each of the 206 countries has at least one session;
-  \item the Shapley values add up to the difference between the prediction and the average;
+  \item the Shapley values add up to the difference between the prediction and the average, and the ``what if'' curve passes through the prediction;
   \item an impossible height is refused with a clear message;
   \item maps, photos and charts display correctly in a browser.
 \end{itemize}
@@ -450,7 +557,8 @@ The following points were checked on the final version:
 \chapter{Limits and Future Work}
 
 \begin{itemize}
-  \item \textbf{Unseen teams.} The model does not generalise well to them (Section~\ref{sec:grouped}). Results of each country and sport from before 2024 would be the most useful addition, because they do not come from the Paris medals.
+  \item \textbf{Unseen teams.} The athlete model does not generalise well to them (Section~\ref{sec:grouped}). Results of each country and sport from before 2024 would be the most useful addition, because they do not come from the Paris medals.
+  \item \textbf{Country model.} It underestimates the strongest countries. Their results before 2024 should be added as a separate input (Section~\ref{sec:teams}).
   \item \textbf{Missing data.} Height is unknown for about half of the athletes, weight for almost all of them, and 52\% have no free photo.
   \item \textbf{Monitoring.} More live queries are needed before the drift chart can be interpreted.
   \item \textbf{External services.} Maps and photos need an internet connection and may take a few seconds to appear.
@@ -458,9 +566,9 @@ The following points were checked on the final version:
 
 \chapter{Conclusion}
 
-The project delivers a working application that covers the Paris 2024 Games from four angles and adds an explained medal prediction, with its experiments, model versions and live use recorded in W\&B.
+The project delivers a working application that covers the Paris 2024 Games from four angles and adds two explained predictions, for an athlete and for a country, with their experiments and model versions recorded in W\&B.
 
-The main lesson concerns evaluation. A random split gives a ROC-AUC of 0.892, which looks excellent. Holding out whole teams brings the cross-validated score down from 0.884 to 0.639 and shows what the model has really learned. Choosing a split that matches the intended use matters as much as choosing the model.
+The main lesson concerns evaluation. A random split gives a ROC-AUC of 0.892, which looks excellent. Holding out whole teams brings the cross-validated score down from 0.884 to 0.639 and shows what the model has really learned. The country model gives the same warning in another form: its first version had a better score, but only because an input did not measure what its name says. Choosing a split that matches the intended use and checking what each input contains matter as much as choosing the model.
 
 % ================================================================ REFERENCES
 \begin{thebibliography}{9}

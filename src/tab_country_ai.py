@@ -133,6 +133,13 @@ def _empty_fig(title="No data available"):
     return fig
 
 
+def _bar_range(values):
+    """Leave room on both sides for the value printed at the end of each bar."""
+    low, high = min(0.0, float(np.min(values))), max(0.0, float(np.max(values)))
+    pad = 0.15 * ((high - low) or 1.0)
+    return [low - pad, high + pad]
+
+
 def _contribution_figure(row_dict, contributions):
     order = np.argsort(np.abs(contributions))
     labels = [
@@ -156,6 +163,7 @@ def _contribution_figure(row_dict, contributions):
     fig.update_layout(
         title="Feature contribution to expected medals<br><sup>relative to the average delegation</sup>",
         xaxis_title="Impact on expected medal count",
+        xaxis_range=_bar_range(vals),
         height=340,
         margin=dict(l=10, r=40, t=60, b=40),
     )
@@ -372,6 +380,7 @@ def make_residuals_bar(continent):
     fig.update_layout(
         title="Top overachievers (green) vs underachievers (red)",
         xaxis_title="Actual minus expected medals (OOF)",
+        xaxis_range=_bar_range(combined["residual"]),
         height=420,
         margin=dict(l=10, r=40, t=55, b=40),
     )
@@ -399,7 +408,10 @@ def _metrics_markdown():
         f"No athlete outcome or teammate target is included, avoiding the team-leakage issue of "
         f"the individual athlete classifier.\n\n"
         f"Selected model: **Positive Ridge regression** (`alpha = {alpha}`), enforcing monotonic "
-        f"non-negative weights across delegation scale and demographic features.\n\n{table}"
+        f"non-negative weights across delegation scale and demographic features. The tree models "
+        f"below have a lower error, but with Ridge every bar of the explanation is exact and easy "
+        f"to read. Inputs whose weight is zero (sports entered and the two age inputs) do not "
+        f"change the estimate.\n\n{table}"
     )
 
 

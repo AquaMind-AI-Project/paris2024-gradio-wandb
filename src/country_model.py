@@ -130,6 +130,8 @@ def _parse_disciplines(value):
 def build_country_dataset():
     athletes = pd.read_csv(DATA_DIR / "athletes.csv")
     teams = pd.read_csv(DATA_DIR / "teams.csv")
+    # teams.csv also lists 356 older line-ups (e.g. past swimming relays): keep the Paris teams
+    teams = teams[teams["current"]]
     coaches = pd.read_csv(DATA_DIR / "coaches.csv")
     medals = pd.read_csv(DATA_DIR / "medals.csv")
 
