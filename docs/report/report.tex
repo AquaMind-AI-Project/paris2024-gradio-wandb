@@ -122,6 +122,7 @@
 
   {\small
    \textbf{Course:} SEDS (2026--2027)\\[0.25cm]
+   \textbf{Instructor:} Khaldi Belkacem\\[0.25cm]
    \textbf{Team members:} Nefsi Abdelouahab, Mohammed Seghir Alaeddine, Achir Amine\\[0.25cm]
    \textbf{Repository:} \url{https://github.com/AquaMind-AI-Project/paris2024-gradio-wandb}\\[0.25cm]
    \textbf{Live application:} \url{https://huggingface.co/spaces/alaaeddinem/paris2024-olympics}\par}
@@ -172,9 +173,9 @@ Second model & Medals expected for a country, with explanation & \texttt{src/tab
 Experiment tracking & 81 runs for the athlete model, including two sweeps of 25 runs & Training notebook \\
 Artifacts and registry & Versioned dataset and model & Notebook, \texttt{src/register.py} \\
 Live monitoring & Predictions, latency, feedback, distribution shift & \texttt{src/tab\_ai.py} \\
-Automated tests & 32 tests, run by GitHub Actions & \texttt{tests/} \\
+Automated tests & 33 tests, run by GitHub Actions & \texttt{tests/} \\
 Deployment & Public application on Hugging Face Spaces & Link on the cover \\
-Video demo & Walk-through of the first five tabs, 3 min 43 s & \texttt{docs/demo\_video.mp4} \\
+Video demo & Walk-through of the six tabs and of W\&B, 4 min 31 s & \texttt{docs/demo\_video.mp4} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -499,7 +500,7 @@ The corrected model has a lower score, but its inputs mean what they say. An aut
 
 \section{Experiments and model versions}
 
-The W\&B project of the athlete model is public and holds 81 runs: model comparisons, loss curves, the two sweeps, the final evaluation, the registration of the model and the sessions of the live application. The raw data and the final model are stored as versioned artifacts. The model carries its features, settings, library version and test scores (Figure~\ref{fig:model}), so it can be reloaded and understood later. It is linked to the model registry with the alias \texttt{production}. The country model has its own W\&B project, linked in the \texttt{README}. Its runs were recorded before the correction of Section~\ref{sec:teams}.
+The W\&B project of the athlete model is public and holds 81 runs: model comparisons, loss curves, the two sweeps, the final evaluation, the registration of the model and the sessions of the live application. The raw data and the final model are stored as versioned artifacts. The model carries its features, settings, library version and test scores (Figure~\ref{fig:model}), so it can be reloaded and understood later. It is linked to the model registry with the alias \texttt{production}. The country model has its own W\&B project, linked in the \texttt{README}.
 
 \begin{figure}[H]
   \centering
@@ -541,7 +542,7 @@ The application runs on Hugging Face Spaces. The following commands are used loc
   \item \texttt{python -m pytest} runs the tests.
 \end{itemize}
 
-GitHub Actions runs 32 automated tests on every push and every pull request. They cover the key figures, the filters, both models and the data files.
+GitHub Actions runs 33 automated tests on every push and every pull request. They cover the key figures, the filters, both models and the data files.
 
 The following points were checked on the final version:
 

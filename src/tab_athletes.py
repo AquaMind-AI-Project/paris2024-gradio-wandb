@@ -236,14 +236,17 @@ def build_athletes_tab(filters):
     def refresh_picker(countries, sports, medal_types, query):
         df = filter_athletes(countries, sports, medal_types)
         choices = search_choices(df, query)
-        return gr.update(choices=choices, value=choices[0][1] if choices else None)
+        code = choices[0][1] if choices else None
+        return gr.update(choices=choices, value=code), make_card(code)
 
     def refresh_charts(countries, sports, medal_types):
         df = filter_athletes(countries, sports, medal_types)
         return count_text(df), age_figure(df), gender_figure(df)
 
     for f in filters:
-        f.change(refresh_picker, filters + [search], picker)
+        f.change(refresh_picker, filters + [search], [picker, card])
         f.change(refresh_charts, filters, [count_md, age_plot, gender_plot])
-    search.change(refresh_picker, filters + [search], picker)
-    picker.change(make_card, picker, card)
+    search.change(refresh_picker, filters + [search], [picker, card])
+    # input, not change: while someone types a name, a change event can arrive with an
+    # athlete who is no longer in the list, and Gradio then shows an error.
+    picker.input(make_card, picker, card)

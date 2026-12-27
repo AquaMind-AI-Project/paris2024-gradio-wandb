@@ -40,3 +40,12 @@ def test_arena_follows_the_country_and_the_medal_type():
 
 def test_every_country_has_sessions():
     assert [c for c in app.COUNTRIES if filter_sessions([c], [], ALL_MEDALS).empty] == []
+
+
+def test_typing_a_name_cannot_send_an_athlete_who_left_the_list():
+    """The results list must not trigger its own event while a search is updating it."""
+    config = app.demo.get_config_file()
+    picker = next(c["id"] for c in config["components"]
+                  if str(c["props"].get("label", "")).startswith("Results (max"))
+    events = [event for d in config["dependencies"] for target, event in d["targets"] if target == picker]
+    assert events == ["input"]
