@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from src.data_loader import load_medals
 from src.tab_ai import build_ai_tab
 from src.tab_arena import build_arena_tab
-from src.tab_athletes import build_athletes_tab, filter_athletes
+from src.tab_athletes import ATHLETES, build_athletes_tab, filter_athletes
 try:
     import spaces
 
@@ -18,7 +18,8 @@ except ImportError:
 
 medals = load_medals()
 
-COUNTRIES = sorted(medals["country"].dropna().unique())
+# every delegation, not only the ones that won a medal
+COUNTRIES = sorted(set(ATHLETES["country"].dropna()) | set(medals["country"].dropna()))
 SPORTS = sorted(medals["discipline"].dropna().unique())
 MEDAL_TYPES = sorted(medals["medal_type"].dropna().unique())
 MEDAL_COLORS = {"Gold Medal": "#FFD700", "Silver Medal": "#C0C0C0", "Bronze Medal": "#CD7F32"}
@@ -42,6 +43,11 @@ def empty_fig(title="No data for this selection"):
     return fig
 
 
+def count_events(df):
+    """Names such as "Men's Team" exist in several sports, so count sport + event pairs."""
+    return len(df[["discipline", "event"]].drop_duplicates())
+
+
 def update_overview(countries, sports, medal_types):
     df = filter_medals(countries, sports, medal_types)
     n_athletes = len(filter_athletes(countries, sports, medal_types))
@@ -54,7 +60,7 @@ def update_overview(countries, sports, medal_types):
              .sort_values("medals", ascending=False).head(10))
     bar = px.bar(top10, x="country", y="medals", title="Top 10 countries")
     return (n_athletes, len(df), df["country"].nunique(), df["discipline"].nunique(),
-                        df["event"].nunique(), donut, bar)
+            count_events(df), donut, bar)
 
 
 def update_global(countries, sports, medal_types):

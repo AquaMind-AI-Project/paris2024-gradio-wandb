@@ -6,6 +6,7 @@ touching the other tabs. app.py only calls build_athletes_tab(filters).
 import ast
 import html
 import re
+from urllib.parse import quote
 
 import gradio as gr
 import numpy as np
@@ -20,6 +21,8 @@ ONLY_REGULAR_ATHLETES = False  # team decision: True removes the 189 reserve ath
 MAX_RESULTS = 50
 MEDAL_ICONS = {"Gold Medal": "🥇", "Silver Medal": "🥈", "Bronze Medal": "🥉"}
 NOT_AVAILABLE = "Not available"
+PHOTOS_FILE = DATA_DIR.parent / "athlete_photos.csv"  # built by src/fetch_photos.py
+COMMONS = "https://commons.wikimedia.org/wiki/"
 
 
 # --------------------------------------------------------------------------
@@ -65,6 +68,8 @@ def _load():
 
 ATHLETES, MEDALLISTS = _load()
 ALL_MEDAL_TYPES = set(MEDALLISTS["medal_type"].dropna().unique())
+PHOTOS = (pd.read_csv(PHOTOS_FILE).fillna("").set_index("code").to_dict("index")
+          if PHOTOS_FILE.exists() else {})
 MEDAL_COUNTS = (MEDALLISTS.groupby(["code_athlete", "medal_type"]).size()
                 .unstack(fill_value=0))
 
@@ -107,6 +112,25 @@ def _clean_text(value):
     return text.strip(" ·\n\t") or None
 
 
+def _photo(code, initials):
+    """(round picture, credit line). The initials stay behind it if there is no photo."""
+    photo = PHOTOS.get(code)
+    img = credit = ""
+    if photo:
+        name = quote(photo["file"].replace(" ", "_"))
+        img = (f"<img src='{COMMONS}Special:FilePath/{name}?width=250' alt='' "
+               "style='position:absolute;inset:0;width:100%;height:100%;margin:0;"
+               "object-fit:cover;object-position:top'>")
+        source = ", ".join(html.escape(p) for p in (photo["author"], photo["license"]) if p)
+        credit = (f"<div style='font-size:11px;opacity:.7;margin-top:8px'>Photo: {source}, "
+                  f"<a href='{COMMONS}File:{name}' target='_blank' rel='noopener noreferrer'>"
+                  "Wikimedia Commons</a></div>")
+    circle = ("<div style='position:relative;overflow:hidden;flex:none;width:96px;height:96px;"
+              "border-radius:50%;background:#f97316;color:white;display:flex;align-items:center;"
+              f"justify-content:center;font-size:32px;font-weight:700'>{html.escape(initials)}{img}</div>")
+    return circle, credit
+
+
 def make_card(code):
     if code is None:
         return "<p>No athlete selected.</p>"
@@ -119,6 +143,7 @@ def make_card(code):
     na = lambda x: x if x else NOT_AVAILABLE
 
     initials = "".join(w[0] for w in str(r["name"]).replace(",", " ").split()[:2]).upper()
+    picture, credit = _photo(code, initials)
     sports = ", ".join(r["disciplines_list"])
     age = str(int(r["age"])) if pd.notna(r["age"]) else None  # completed years, not rounded
     born = r["birth_date"].strftime("%d %b %Y") if pd.notna(r["birth_date"]) else None
@@ -150,11 +175,9 @@ def make_card(code):
     return (
         "<div style='padding:16px;border-radius:12px;background:rgba(128,128,128,.12)'>"
         "<div style='display:flex;align-items:center;gap:16px;margin-bottom:12px'>"
-        "<div style='width:64px;height:64px;border-radius:50%;background:#f97316;color:white;"
-        "display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700'>"
-        f"{esc(initials)}</div>"
+        f"{picture}"
         f"<div style='font-size:20px;font-weight:700'>{esc(r['name'])}</div></div>"
-        f"{lines}</div>"
+        f"{lines}{credit}</div>"
     )
 
 
