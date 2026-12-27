@@ -72,7 +72,7 @@ future Games.
 
 ### Country medal model
 
-Positive Ridge regression (`alpha=0.5`) trained on all 206 delegations using only
+Positive Ridge regression (`alpha=25`) trained on all 206 delegations using only
 pre-Games inputs (`num_athletes`, `num_sports`, `num_events`, `num_teams`,
 `num_coaches`, `female_share`, `mean_age`, `std_age`), evaluated with stratified
 5-fold cross-validation:
@@ -80,12 +80,16 @@ pre-Games inputs (`num_athletes`, `num_sports`, `num_events`, `num_teams`,
 | 5-fold cross-validation   | MAE  | RMSE  | R2     | Spearman |
 | ------------------------- | ---- | ----- | ------ | -------- |
 | Baseline (mean)           | 6.79 | 14.22 | -0.003 | 0.022    |
-| **Ridge (positive, tuned)** | **2.21** | **4.93** | **0.879** | **0.709** |
-| Ridge (unconstrained)     | 2.32 | 5.31  | 0.860  | 0.715    |
-| Poisson GLM               | 3.58 | 10.87 | 0.414  | 0.764    |
-| Random Forest             | 2.36 | 6.60  | 0.784  | 0.787    |
-| Extra Trees               | 2.25 | 6.15  | 0.812  | 0.803    |
-| Gradient Boosting         | 2.51 | 6.76  | 0.773  | 0.776    |
+| **Ridge (positive, tuned)** | **2.77** | **7.69** | **0.707** | **0.816** |
+| Ridge (unconstrained)     | 2.71 | 7.58  | 0.715  | 0.750    |
+| Poisson GLM               | 3.09 | 7.44  | 0.726  | 0.763    |
+| Random Forest             | 2.40 | 7.09  | 0.751  | 0.789    |
+| Extra Trees               | 2.34 | 6.88  | 0.765  | 0.805    |
+| Gradient Boosting         | 2.62 | 7.09  | 0.751  | 0.746    |
+
+The tree models have a lower error. Positive Ridge is kept because its explanation is exact
+and a larger delegation never lowers the estimate. `num_teams` counts only the Paris teams:
+`teams.csv` also lists 356 older line-ups.
 
 Retrain locally with `python -m src.train_country_model`, or pass `--log-wandb` to
 log the tuning curve, model comparisons, predictions table, and versioned artifact
