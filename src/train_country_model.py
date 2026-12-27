@@ -199,8 +199,6 @@ def train_and_evaluate(log_wandb=False):
                     "cv_spearman": scores["spearman"],
                 }
             )
-            for k, v in scores.items():
-                run.summary[k] = v
             run.finish()
 
     final_model = _build_positive_ridge(best_alpha)
