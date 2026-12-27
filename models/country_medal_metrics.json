@@ -1,0 +1,2192 @@
+{
+  "selected_alpha": 0.5,
+  "sklearn_version": "1.9.1",
+  "features": [
+    "num_athletes",
+    "num_sports",
+    "num_events",
+    "num_teams",
+    "num_coaches",
+    "female_share",
+    "mean_age",
+    "std_age"
+  ],
+  "n_delegations": 206,
+  "cv_results": [
+    {
+      "model": "Baseline (mean)",
+      "mae": 6.785645706412932,
+      "rmse": 14.22428655068247,
+      "r2": -0.00349100347382425,
+      "spearman": 0.022018116390046073
+    },
+    {
+      "model": "Ridge (positive, tuned)",
+      "mae": 2.2106865924142864,
+      "rmse": 4.934722056805925,
+      "r2": 0.8792247650565196,
+      "spearman": 0.7088713647132853
+    },
+    {
+      "model": "Ridge (unconstrained)",
+      "mae": 2.3212599315420714,
+      "rmse": 5.305223499427331,
+      "r2": 0.8604082128867676,
+      "spearman": 0.7153273107424571
+    },
+    {
+      "model": "Poisson GLM",
+      "mae": 3.579522638197784,
+      "rmse": 10.866166308697899,
+      "r2": 0.4143944373735051,
+      "spearman": 0.7642346105552713
+    },
+    {
+      "model": "Random Forest",
+      "mae": 2.355923888258014,
+      "rmse": 6.595633085971334,
+      "r2": 0.7842427123600393,
+      "spearman": 0.7872738455250119
+    },
+    {
+      "model": "Extra Trees",
+      "mae": 2.2500285854408846,
+      "rmse": 6.151415971559143,
+      "r2": 0.8123266139062729,
+      "spearman": 0.8034819661163085
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae": 2.5111164066150855,
+      "rmse": 6.763735214812535,
+      "r2": 0.7731045989836102,
+      "spearman": 0.7763429790717028
+    }
+  ],
+  "tuning_results": [
+    {
+      "alpha": 0.5,
+      "mae": 2.2106865924142864,
+      "rmse": 4.934722056805925,
+      "r2": 0.8792247650565196,
+      "spearman": 0.7088713647132853
+    },
+    {
+      "alpha": 1.0,
+      "mae": 2.224215560420412,
+      "rmse": 4.970163824650153,
+      "r2": 0.8774836905732102,
+      "spearman": 0.7039815001818036
+    },
+    {
+      "alpha": 2.0,
+      "mae": 2.228817448114856,
+      "rmse": 4.975622864281803,
+      "r2": 0.8772144082250504,
+      "spearman": 0.7098443064888343
+    },
+    {
+      "alpha": 5.0,
+      "mae": 2.267308331854424,
+      "rmse": 5.150512271468625,
+      "r2": 0.8684310676581269,
+      "spearman": 0.7414078691369864
+    },
+    {
+      "alpha": 10.0,
+      "mae": 2.2974984218702144,
+      "rmse": 5.391999304381744,
+      "r2": 0.8558043520189569,
+      "spearman": 0.7994352172878021
+    },
+    {
+      "alpha": 15.0,
+      "mae": 2.3236043082781843,
+      "rmse": 5.567442232452227,
+      "r2": 0.8462681204358713,
+      "spearman": 0.8158050868560869
+    },
+    {
+      "alpha": 25.0,
+      "mae": 2.35169752547708,
+      "rmse": 5.833527159189888,
+      "r2": 0.8312223458525765,
+      "spearman": 0.81986709126194
+    },
+    {
+      "alpha": 50.0,
+      "mae": 2.408940946706231,
+      "rmse": 6.233954397650383,
+      "r2": 0.8072565004331707,
+      "spearman": 0.8160911860825575
+    }
+  ],
+  "best_metrics": {
+    "mae": 2.2106865924142864,
+    "rmse": 4.934722056805925,
+    "r2": 0.8792247650565196,
+    "spearman": 0.7088713647132853
+  },
+  "country_oof": [
+    {
+      "country_code": "AIN",
+      "country": "AIN",
+      "continent": "No country",
+      "num_athletes": 32,
+      "num_sports": 10,
+      "total_medals": 5,
+      "oof_pred": 3.1357,
+      "residual": 1.8643
+    },
+    {
+      "country_code": "AFG",
+      "country": "Afghanistan",
+      "continent": "Asia",
+      "num_athletes": 6,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "ALB",
+      "country": "Albania",
+      "continent": "Europe",
+      "num_athletes": 8,
+      "num_sports": 4,
+      "total_medals": 2,
+      "oof_pred": 0.0252,
+      "residual": 1.9748
+    },
+    {
+      "country_code": "ALG",
+      "country": "Algeria",
+      "continent": "Africa",
+      "num_athletes": 46,
+      "num_sports": 15,
+      "total_medals": 3,
+      "oof_pred": 2.046,
+      "residual": 0.954
+    },
+    {
+      "country_code": "ASA",
+      "country": "American Samoa",
+      "continent": "Oceania",
+      "num_athletes": 2,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "AND",
+      "country": "Andorra",
+      "continent": "Europe",
+      "num_athletes": 2,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "ANG",
+      "country": "Angola",
+      "continent": "Africa",
+      "num_athletes": 25,
+      "num_sports": 7,
+      "total_medals": 0,
+      "oof_pred": 1.7584,
+      "residual": -1.7584
+    },
+    {
+      "country_code": "ANT",
+      "country": "Antigua and Barbuda",
+      "continent": "North America",
+      "num_athletes": 5,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "ARG",
+      "country": "Argentina",
+      "continent": "South America",
+      "num_athletes": 143,
+      "num_sports": 25,
+      "total_medals": 3,
+      "oof_pred": 8.7903,
+      "residual": -5.7903
+    },
+    {
+      "country_code": "ARM",
+      "country": "Armenia",
+      "continent": "Asia",
+      "num_athletes": 15,
+      "num_sports": 7,
+      "total_medals": 4,
+      "oof_pred": 0.0,
+      "residual": 4.0
+    },
+    {
+      "country_code": "ARU",
+      "country": "Aruba",
+      "continent": "North America",
+      "num_athletes": 6,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "AUS",
+      "country": "Australia",
+      "continent": "Oceania",
+      "num_athletes": 475,
+      "num_sports": 42,
+      "total_medals": 53,
+      "oof_pred": 79.5747,
+      "residual": -26.5747
+    },
+    {
+      "country_code": "AUT",
+      "country": "Austria",
+      "continent": "Europe",
+      "num_athletes": 84,
+      "num_sports": 25,
+      "total_medals": 5,
+      "oof_pred": 8.5493,
+      "residual": -3.5493
+    },
+    {
+      "country_code": "AZE",
+      "country": "Azerbaijan",
+      "continent": "Asia",
+      "num_athletes": 48,
+      "num_sports": 15,
+      "total_medals": 7,
+      "oof_pred": 1.1777,
+      "residual": 5.8223
+    },
+    {
+      "country_code": "BAH",
+      "country": "Bahamas",
+      "continent": "North America",
+      "num_athletes": 19,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.5656,
+      "residual": -0.5656
+    },
+    {
+      "country_code": "BRN",
+      "country": "Bahrain",
+      "continent": "Asia",
+      "num_athletes": 14,
+      "num_sports": 5,
+      "total_medals": 4,
+      "oof_pred": 0.5166,
+      "residual": 3.4834
+    },
+    {
+      "country_code": "BAN",
+      "country": "Bangladesh",
+      "continent": "Asia",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.1903,
+      "residual": -0.1903
+    },
+    {
+      "country_code": "BAR",
+      "country": "Barbados",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "BEL",
+      "country": "Belgium",
+      "continent": "Europe",
+      "num_athletes": 177,
+      "num_sports": 24,
+      "total_medals": 10,
+      "oof_pred": 11.5797,
+      "residual": -1.5797
+    },
+    {
+      "country_code": "BIZ",
+      "country": "Belize",
+      "continent": "North America",
+      "num_athletes": 1,
+      "num_sports": 1,
+      "total_medals": 0,
+      "oof_pred": 0.178,
+      "residual": -0.178
+    },
+    {
+      "country_code": "BEN",
+      "country": "Benin",
+      "continent": "Africa",
+      "num_athletes": 5,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "BER",
+      "country": "Bermuda",
+      "continent": "North America",
+      "num_athletes": 8,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "BHU",
+      "country": "Bhutan",
+      "continent": "Other",
+      "num_athletes": 3,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.1986,
+      "residual": -0.1986
+    },
+    {
+      "country_code": "BOL",
+      "country": "Bolivia",
+      "continent": "South America",
+      "num_athletes": 4,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.2089,
+      "residual": -0.2089
+    },
+    {
+      "country_code": "BIH",
+      "country": "Bosnia & Herzegovina",
+      "continent": "Europe",
+      "num_athletes": 5,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "BOT",
+      "country": "Botswana",
+      "continent": "Africa",
+      "num_athletes": 14,
+      "num_sports": 2,
+      "total_medals": 2,
+      "oof_pred": 1.4151,
+      "residual": 0.5849
+    },
+    {
+      "country_code": "BRA",
+      "country": "Brazil",
+      "continent": "South America",
+      "num_athletes": 290,
+      "num_sports": 37,
+      "total_medals": 20,
+      "oof_pred": 24.9768,
+      "residual": -4.9768
+    },
+    {
+      "country_code": "BRU",
+      "country": "Brunei Darussalam",
+      "continent": "Asia",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "BUL",
+      "country": "Bulgaria",
+      "continent": "Europe",
+      "num_athletes": 46,
+      "num_sports": 16,
+      "total_medals": 7,
+      "oof_pred": 2.9955,
+      "residual": 4.0045
+    },
+    {
+      "country_code": "BUR",
+      "country": "Burkina Faso",
+      "continent": "Africa",
+      "num_athletes": 8,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "BDI",
+      "country": "Burundi",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "CPV",
+      "country": "Cabo Verde",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 5,
+      "total_medals": 1,
+      "oof_pred": 0.0,
+      "residual": 1.0
+    },
+    {
+      "country_code": "CAM",
+      "country": "Cambodia",
+      "continent": "Asia",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.1986,
+      "residual": -0.1986
+    },
+    {
+      "country_code": "CMR",
+      "country": "Cameroon",
+      "continent": "Africa",
+      "num_athletes": 6,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "CAN",
+      "country": "Canada",
+      "continent": "North America",
+      "num_athletes": 332,
+      "num_sports": 40,
+      "total_medals": 27,
+      "oof_pred": 37.6789,
+      "residual": -10.6789
+    },
+    {
+      "country_code": "CAY",
+      "country": "Cayman Islands",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "CAF",
+      "country": "Centr Afric Re",
+      "continent": "Africa",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "CHA",
+      "country": "Chad",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "CHI",
+      "country": "Chile",
+      "continent": "South America",
+      "num_athletes": 48,
+      "num_sports": 22,
+      "total_medals": 2,
+      "oof_pred": 3.2719,
+      "residual": -1.2719
+    },
+    {
+      "country_code": "CHN",
+      "country": "China",
+      "continent": "Asia",
+      "num_athletes": 398,
+      "num_sports": 42,
+      "total_medals": 91,
+      "oof_pred": 64.7306,
+      "residual": 26.2694
+    },
+    {
+      "country_code": "TPE",
+      "country": "Chinese Taipei",
+      "continent": "Asia",
+      "num_athletes": 60,
+      "num_sports": 17,
+      "total_medals": 7,
+      "oof_pred": 6.2039,
+      "residual": 0.7961
+    },
+    {
+      "country_code": "COL",
+      "country": "Colombia",
+      "continent": "South America",
+      "num_athletes": 88,
+      "num_sports": 24,
+      "total_medals": 4,
+      "oof_pred": 4.1622,
+      "residual": -0.1622
+    },
+    {
+      "country_code": "COM",
+      "country": "Comoros",
+      "continent": "Africa",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "CGO",
+      "country": "Congo",
+      "continent": "Africa",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "COK",
+      "country": "Cook Islands",
+      "continent": "Oceania",
+      "num_athletes": 2,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "CRC",
+      "country": "Costa Rica",
+      "continent": "North America",
+      "num_athletes": 6,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.2089,
+      "residual": -0.2089
+    },
+    {
+      "country_code": "CRO",
+      "country": "Croatia",
+      "continent": "Europe",
+      "num_athletes": 73,
+      "num_sports": 16,
+      "total_medals": 7,
+      "oof_pred": 5.718,
+      "residual": 1.282
+    },
+    {
+      "country_code": "CUB",
+      "country": "Cuba",
+      "continent": "North America",
+      "num_athletes": 61,
+      "num_sports": 16,
+      "total_medals": 9,
+      "oof_pred": 2.465,
+      "residual": 6.535
+    },
+    {
+      "country_code": "CYP",
+      "country": "Cyprus",
+      "continent": "Asia",
+      "num_athletes": 15,
+      "num_sports": 9,
+      "total_medals": 1,
+      "oof_pred": 0.0313,
+      "residual": 0.9687
+    },
+    {
+      "country_code": "CZE",
+      "country": "Czechia",
+      "continent": "Europe",
+      "num_athletes": 111,
+      "num_sports": 27,
+      "total_medals": 5,
+      "oof_pred": 11.8741,
+      "residual": -6.8741
+    },
+    {
+      "country_code": "CIV",
+      "country": "C\u00f4te d'Ivoire",
+      "continent": "Africa",
+      "num_athletes": 13,
+      "num_sports": 4,
+      "total_medals": 1,
+      "oof_pred": 1.3915,
+      "residual": -0.3915
+    },
+    {
+      "country_code": "PRK",
+      "country": "DPR Korea",
+      "continent": "Asia",
+      "num_athletes": 14,
+      "num_sports": 7,
+      "total_medals": 6,
+      "oof_pred": 1.1807,
+      "residual": 4.8193
+    },
+    {
+      "country_code": "COD",
+      "country": "DR Congo",
+      "continent": "Africa",
+      "num_athletes": 6,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.2089,
+      "residual": -0.2089
+    },
+    {
+      "country_code": "DEN",
+      "country": "Denmark",
+      "continent": "Europe",
+      "num_athletes": 131,
+      "num_sports": 23,
+      "total_medals": 9,
+      "oof_pred": 12.7352,
+      "residual": -3.7352
+    },
+    {
+      "country_code": "DJI",
+      "country": "Djibouti",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "DMA",
+      "country": "Dominica",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 2,
+      "total_medals": 1,
+      "oof_pred": 0.0,
+      "residual": 1.0
+    },
+    {
+      "country_code": "DOM",
+      "country": "Dominican Republic",
+      "continent": "North America",
+      "num_athletes": 59,
+      "num_sports": 13,
+      "total_medals": 3,
+      "oof_pred": 1.8007,
+      "residual": 1.1993
+    },
+    {
+      "country_code": "EOR",
+      "country": "EOR",
+      "continent": "No country",
+      "num_athletes": 37,
+      "num_sports": 13,
+      "total_medals": 1,
+      "oof_pred": 0.8138,
+      "residual": 0.1862
+    },
+    {
+      "country_code": "ECU",
+      "country": "Ecuador",
+      "continent": "South America",
+      "num_athletes": 40,
+      "num_sports": 14,
+      "total_medals": 5,
+      "oof_pred": 0.6029,
+      "residual": 4.3971
+    },
+    {
+      "country_code": "EGY",
+      "country": "Egypt",
+      "continent": "Africa",
+      "num_athletes": 157,
+      "num_sports": 26,
+      "total_medals": 3,
+      "oof_pred": 14.6617,
+      "residual": -11.6617
+    },
+    {
+      "country_code": "ESA",
+      "country": "El Salvador",
+      "continent": "North America",
+      "num_athletes": 8,
+      "num_sports": 7,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "GEQ",
+      "country": "Equatorial Guinea",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "ERI",
+      "country": "Eritrea",
+      "continent": "Africa",
+      "num_athletes": 11,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "EST",
+      "country": "Estonia",
+      "continent": "Europe",
+      "num_athletes": 24,
+      "num_sports": 14,
+      "total_medals": 0,
+      "oof_pred": 0.5166,
+      "residual": -0.5166
+    },
+    {
+      "country_code": "SWZ",
+      "country": "Eswatini",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "ETH",
+      "country": "Ethiopia",
+      "continent": "Africa",
+      "num_athletes": 33,
+      "num_sports": 2,
+      "total_medals": 4,
+      "oof_pred": 0.0252,
+      "residual": 3.9748
+    },
+    {
+      "country_code": "FIJ",
+      "country": "Fiji",
+      "continent": "Oceania",
+      "num_athletes": 36,
+      "num_sports": 7,
+      "total_medals": 1,
+      "oof_pred": 1.2482,
+      "residual": -0.2482
+    },
+    {
+      "country_code": "FIN",
+      "country": "Finland",
+      "continent": "Europe",
+      "num_athletes": 57,
+      "num_sports": 14,
+      "total_medals": 0,
+      "oof_pred": 1.8566,
+      "residual": -1.8566
+    },
+    {
+      "country_code": "FRA",
+      "country": "France",
+      "continent": "Europe",
+      "num_athletes": 601,
+      "num_sports": 45,
+      "total_medals": 64,
+      "oof_pred": 56.0065,
+      "residual": 7.9935
+    },
+    {
+      "country_code": "GAB",
+      "country": "Gabon",
+      "continent": "Africa",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.2151,
+      "residual": -0.2151
+    },
+    {
+      "country_code": "GAM",
+      "country": "Gambia",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "GEO",
+      "country": "Georgia",
+      "continent": "Asia",
+      "num_athletes": 28,
+      "num_sports": 9,
+      "total_medals": 7,
+      "oof_pred": 0.4024,
+      "residual": 6.5976
+    },
+    {
+      "country_code": "GER",
+      "country": "Germany",
+      "continent": "Europe",
+      "num_athletes": 457,
+      "num_sports": 40,
+      "total_medals": 33,
+      "oof_pred": 51.4106,
+      "residual": -18.4106
+    },
+    {
+      "country_code": "GHA",
+      "country": "Ghana",
+      "continent": "Africa",
+      "num_athletes": 9,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.6029,
+      "residual": -0.6029
+    },
+    {
+      "country_code": "GBR",
+      "country": "Great Britain",
+      "continent": "Europe",
+      "num_athletes": 343,
+      "num_sports": 32,
+      "total_medals": 65,
+      "oof_pred": 49.342,
+      "residual": 15.658
+    },
+    {
+      "country_code": "GRE",
+      "country": "Greece",
+      "continent": "Europe",
+      "num_athletes": 100,
+      "num_sports": 17,
+      "total_medals": 8,
+      "oof_pred": 9.7661,
+      "residual": -1.7661
+    },
+    {
+      "country_code": "GRN",
+      "country": "Grenada",
+      "continent": "North America",
+      "num_athletes": 6,
+      "num_sports": 2,
+      "total_medals": 2,
+      "oof_pred": 0.0,
+      "residual": 2.0
+    },
+    {
+      "country_code": "GUM",
+      "country": "Guam",
+      "continent": "Oceania",
+      "num_athletes": 8,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "GUA",
+      "country": "Guatemala",
+      "continent": "North America",
+      "num_athletes": 16,
+      "num_sports": 7,
+      "total_medals": 2,
+      "oof_pred": 0.0313,
+      "residual": 1.9687
+    },
+    {
+      "country_code": "GUI",
+      "country": "Guinea",
+      "continent": "Other",
+      "num_athletes": 25,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.8045,
+      "residual": -0.8045
+    },
+    {
+      "country_code": "GBS",
+      "country": "Guinea-Bissau",
+      "continent": "Africa",
+      "num_athletes": 6,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "GUY",
+      "country": "Guyana",
+      "continent": "South America",
+      "num_athletes": 5,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "HAI",
+      "country": "Haiti",
+      "continent": "North America",
+      "num_athletes": 7,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "HON",
+      "country": "Honduras",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.1934,
+      "residual": -0.1934
+    },
+    {
+      "country_code": "HKG",
+      "country": "Hong Kong, China",
+      "continent": "Asia",
+      "num_athletes": 34,
+      "num_sports": 13,
+      "total_medals": 4,
+      "oof_pred": 4.5098,
+      "residual": -0.5098
+    },
+    {
+      "country_code": "HUN",
+      "country": "Hungary",
+      "continent": "Europe",
+      "num_athletes": 177,
+      "num_sports": 23,
+      "total_medals": 19,
+      "oof_pred": 17.0672,
+      "residual": 1.9328
+    },
+    {
+      "country_code": "IRI",
+      "country": "IR Iran",
+      "continent": "Asia",
+      "num_athletes": 41,
+      "num_sports": 14,
+      "total_medals": 12,
+      "oof_pred": 1.4229,
+      "residual": 10.5771
+    },
+    {
+      "country_code": "ISL",
+      "country": "Iceland",
+      "continent": "Europe",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "IND",
+      "country": "India",
+      "continent": "Asia",
+      "num_athletes": 112,
+      "num_sports": 16,
+      "total_medals": 6,
+      "oof_pred": 13.787,
+      "residual": -7.787
+    },
+    {
+      "country_code": "INA",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "num_athletes": 29,
+      "num_sports": 12,
+      "total_medals": 3,
+      "oof_pred": 3.0735,
+      "residual": -0.0735
+    },
+    {
+      "country_code": "IRQ",
+      "country": "Iraq",
+      "continent": "Asia",
+      "num_athletes": 23,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.954,
+      "residual": -0.954
+    },
+    {
+      "country_code": "IRL",
+      "country": "Ireland",
+      "continent": "Europe",
+      "num_athletes": 143,
+      "num_sports": 17,
+      "total_medals": 7,
+      "oof_pred": 13.4167,
+      "residual": -6.4167
+    },
+    {
+      "country_code": "ISR",
+      "country": "Israel",
+      "continent": "Asia",
+      "num_athletes": 89,
+      "num_sports": 20,
+      "total_medals": 7,
+      "oof_pred": 9.4119,
+      "residual": -2.4119
+    },
+    {
+      "country_code": "ITA",
+      "country": "Italy",
+      "continent": "Europe",
+      "num_athletes": 397,
+      "num_sports": 37,
+      "total_medals": 40,
+      "oof_pred": 46.8432,
+      "residual": -6.8432
+    },
+    {
+      "country_code": "JAM",
+      "country": "Jamaica",
+      "continent": "North America",
+      "num_athletes": 65,
+      "num_sports": 4,
+      "total_medals": 6,
+      "oof_pred": 3.4916,
+      "residual": 2.5084
+    },
+    {
+      "country_code": "JPN",
+      "country": "Japan",
+      "continent": "Asia",
+      "num_athletes": 431,
+      "num_sports": 41,
+      "total_medals": 45,
+      "oof_pred": 32.3779,
+      "residual": 12.6221
+    },
+    {
+      "country_code": "JOR",
+      "country": "Jordan",
+      "continent": "Asia",
+      "num_athletes": 12,
+      "num_sports": 6,
+      "total_medals": 1,
+      "oof_pred": 0.0,
+      "residual": 1.0
+    },
+    {
+      "country_code": "KAZ",
+      "country": "Kazakhstan",
+      "continent": "Asia",
+      "num_athletes": 79,
+      "num_sports": 23,
+      "total_medals": 7,
+      "oof_pred": 6.724,
+      "residual": 0.276
+    },
+    {
+      "country_code": "KEN",
+      "country": "Kenya",
+      "continent": "Africa",
+      "num_athletes": 74,
+      "num_sports": 6,
+      "total_medals": 11,
+      "oof_pred": 2.465,
+      "residual": 8.535
+    },
+    {
+      "country_code": "KIR",
+      "country": "Kiribati",
+      "continent": "Oceania",
+      "num_athletes": 3,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.1986,
+      "residual": -0.1986
+    },
+    {
+      "country_code": "KOR",
+      "country": "Korea",
+      "continent": "Asia",
+      "num_athletes": 147,
+      "num_sports": 23,
+      "total_medals": 32,
+      "oof_pred": 20.2456,
+      "residual": 11.7544
+    },
+    {
+      "country_code": "KOS",
+      "country": "Kosovo",
+      "continent": "Europe",
+      "num_athletes": 9,
+      "num_sports": 4,
+      "total_medals": 2,
+      "oof_pred": 0.0252,
+      "residual": 1.9748
+    },
+    {
+      "country_code": "KUW",
+      "country": "Kuwait",
+      "continent": "Asia",
+      "num_athletes": 9,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.8196,
+      "residual": -0.8196
+    },
+    {
+      "country_code": "KGZ",
+      "country": "Kyrgyzstan",
+      "continent": "Asia",
+      "num_athletes": 16,
+      "num_sports": 5,
+      "total_medals": 6,
+      "oof_pred": 0.0,
+      "residual": 6.0
+    },
+    {
+      "country_code": "LAO",
+      "country": "Lao PDR",
+      "continent": "Asia",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0791,
+      "residual": -0.0791
+    },
+    {
+      "country_code": "LAT",
+      "country": "Latvia",
+      "continent": "Europe",
+      "num_athletes": 29,
+      "num_sports": 14,
+      "total_medals": 0,
+      "oof_pred": 1.7584,
+      "residual": -1.7584
+    },
+    {
+      "country_code": "LBN",
+      "country": "Lebanon",
+      "continent": "Asia",
+      "num_athletes": 9,
+      "num_sports": 7,
+      "total_medals": 0,
+      "oof_pred": 0.5879,
+      "residual": -0.5879
+    },
+    {
+      "country_code": "LES",
+      "country": "Lesotho",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "LBR",
+      "country": "Liberia",
+      "continent": "Africa",
+      "num_athletes": 8,
+      "num_sports": 1,
+      "total_medals": 0,
+      "oof_pred": 0.6029,
+      "residual": -0.6029
+    },
+    {
+      "country_code": "LBA",
+      "country": "Libya",
+      "continent": "Africa",
+      "num_athletes": 6,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "LIE",
+      "country": "Liechtenstein",
+      "continent": "Europe",
+      "num_athletes": 1,
+      "num_sports": 1,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "LTU",
+      "country": "Lithuania",
+      "continent": "Europe",
+      "num_athletes": 51,
+      "num_sports": 14,
+      "total_medals": 4,
+      "oof_pred": 5.5428,
+      "residual": -1.5428
+    },
+    {
+      "country_code": "LUX",
+      "country": "Luxembourg",
+      "continent": "Europe",
+      "num_athletes": 13,
+      "num_sports": 7,
+      "total_medals": 0,
+      "oof_pred": 0.2065,
+      "residual": -0.2065
+    },
+    {
+      "country_code": "MAD",
+      "country": "Madagascar",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0929,
+      "residual": -0.0929
+    },
+    {
+      "country_code": "MAW",
+      "country": "Malawi",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "MAS",
+      "country": "Malaysia",
+      "continent": "Asia",
+      "num_athletes": 26,
+      "num_sports": 11,
+      "total_medals": 2,
+      "oof_pred": 2.4897,
+      "residual": -0.4897
+    },
+    {
+      "country_code": "MDV",
+      "country": "Maldives",
+      "continent": "Asia",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "MLI",
+      "country": "Mali",
+      "continent": "Africa",
+      "num_athletes": 24,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.7973,
+      "residual": -0.7973
+    },
+    {
+      "country_code": "MLT",
+      "country": "Malta",
+      "continent": "Europe",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "MHL",
+      "country": "Marshall Islands",
+      "continent": "Oceania",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "MTN",
+      "country": "Mauritania",
+      "continent": "Africa",
+      "num_athletes": 2,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "MRI",
+      "country": "Mauritius",
+      "continent": "Africa",
+      "num_athletes": 12,
+      "num_sports": 7,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "MEX",
+      "country": "Mexico",
+      "continent": "North America",
+      "num_athletes": 108,
+      "num_sports": 29,
+      "total_medals": 5,
+      "oof_pred": 10.0404,
+      "residual": -5.0404
+    },
+    {
+      "country_code": "FSM",
+      "country": "Micronesia",
+      "continent": "Oceania",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "MON",
+      "country": "Monaco",
+      "continent": "Europe",
+      "num_athletes": 6,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "MGL",
+      "country": "Mongolia",
+      "continent": "Asia",
+      "num_athletes": 32,
+      "num_sports": 9,
+      "total_medals": 1,
+      "oof_pred": 1.2482,
+      "residual": -0.2482
+    },
+    {
+      "country_code": "MNE",
+      "country": "Montenegro",
+      "continent": "Europe",
+      "num_athletes": 19,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.8019,
+      "residual": -0.8019
+    },
+    {
+      "country_code": "MAR",
+      "country": "Morocco",
+      "continent": "Africa",
+      "num_athletes": 61,
+      "num_sports": 21,
+      "total_medals": 2,
+      "oof_pred": 1.6831,
+      "residual": 0.3169
+    },
+    {
+      "country_code": "MOZ",
+      "country": "Mozambique",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "MYA",
+      "country": "Myanmar",
+      "continent": "Asia",
+      "num_athletes": 2,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "NAM",
+      "country": "Namibia",
+      "continent": "Africa",
+      "num_athletes": 4,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "NRU",
+      "country": "Nauru",
+      "continent": "Oceania",
+      "num_athletes": 1,
+      "num_sports": 1,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "NEP",
+      "country": "Nepal",
+      "continent": "Asia",
+      "num_athletes": 7,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0929,
+      "residual": -0.0929
+    },
+    {
+      "country_code": "NED",
+      "country": "Netherlands",
+      "continent": "Europe",
+      "num_athletes": 290,
+      "num_sports": 32,
+      "total_medals": 34,
+      "oof_pred": 37.2654,
+      "residual": -3.2654
+    },
+    {
+      "country_code": "NZL",
+      "country": "New Zealand",
+      "continent": "Oceania",
+      "num_athletes": 208,
+      "num_sports": 27,
+      "total_medals": 20,
+      "oof_pred": 26.4739,
+      "residual": -6.4739
+    },
+    {
+      "country_code": "NCA",
+      "country": "Nicaragua",
+      "continent": "North America",
+      "num_athletes": 7,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "NIG",
+      "country": "Niger",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "NGR",
+      "country": "Nigeria",
+      "continent": "Africa",
+      "num_athletes": 86,
+      "num_sports": 13,
+      "total_medals": 0,
+      "oof_pred": 5.1765,
+      "residual": -5.1765
+    },
+    {
+      "country_code": "MKD",
+      "country": "North Macedonia",
+      "continent": "Europe",
+      "num_athletes": 6,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "NOR",
+      "country": "Norway",
+      "continent": "Europe",
+      "num_athletes": 109,
+      "num_sports": 21,
+      "total_medals": 8,
+      "oof_pred": 9.412,
+      "residual": -1.412
+    },
+    {
+      "country_code": "OMA",
+      "country": "Oman",
+      "continent": "Asia",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "PAK",
+      "country": "Pakistan",
+      "continent": "Asia",
+      "num_athletes": 7,
+      "num_sports": 3,
+      "total_medals": 1,
+      "oof_pred": 0.6029,
+      "residual": 0.3971
+    },
+    {
+      "country_code": "PLW",
+      "country": "Palau",
+      "continent": "Oceania",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.1837,
+      "residual": -0.1837
+    },
+    {
+      "country_code": "PLE",
+      "country": "Palestine",
+      "continent": "Asia",
+      "num_athletes": 8,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "PAN",
+      "country": "Panama",
+      "continent": "North America",
+      "num_athletes": 8,
+      "num_sports": 6,
+      "total_medals": 1,
+      "oof_pred": 0.2166,
+      "residual": 0.7834
+    },
+    {
+      "country_code": "PNG",
+      "country": "Papua New Guinea",
+      "continent": "Oceania",
+      "num_athletes": 7,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0791,
+      "residual": -0.0791
+    },
+    {
+      "country_code": "PAR",
+      "country": "Paraguay",
+      "continent": "South America",
+      "num_athletes": 29,
+      "num_sports": 7,
+      "total_medals": 0,
+      "oof_pred": 1.4191,
+      "residual": -1.4191
+    },
+    {
+      "country_code": "PER",
+      "country": "Peru",
+      "continent": "South America",
+      "num_athletes": 26,
+      "num_sports": 10,
+      "total_medals": 1,
+      "oof_pred": 2.0202,
+      "residual": -1.0202
+    },
+    {
+      "country_code": "PHI",
+      "country": "Philippines",
+      "continent": "Asia",
+      "num_athletes": 22,
+      "num_sports": 9,
+      "total_medals": 4,
+      "oof_pred": 0.0313,
+      "residual": 3.9687
+    },
+    {
+      "country_code": "POL",
+      "country": "Poland",
+      "continent": "Europe",
+      "num_athletes": 226,
+      "num_sports": 28,
+      "total_medals": 10,
+      "oof_pred": 25.392,
+      "residual": -15.392
+    },
+    {
+      "country_code": "POR",
+      "country": "Portugal",
+      "continent": "Europe",
+      "num_athletes": 75,
+      "num_sports": 19,
+      "total_medals": 4,
+      "oof_pred": 4.2903,
+      "residual": -0.2903
+    },
+    {
+      "country_code": "PUR",
+      "country": "Puerto Rico",
+      "continent": "North America",
+      "num_athletes": 51,
+      "num_sports": 13,
+      "total_medals": 2,
+      "oof_pred": 2.1206,
+      "residual": -0.1206
+    },
+    {
+      "country_code": "QAT",
+      "country": "Qatar",
+      "continent": "Asia",
+      "num_athletes": 13,
+      "num_sports": 5,
+      "total_medals": 1,
+      "oof_pred": 0.6029,
+      "residual": 0.3971
+    },
+    {
+      "country_code": "MDA",
+      "country": "Republic of Moldova",
+      "continent": "Europe",
+      "num_athletes": 26,
+      "num_sports": 10,
+      "total_medals": 4,
+      "oof_pred": 1.1807,
+      "residual": 2.8193
+    },
+    {
+      "country_code": "ROU",
+      "country": "Romania",
+      "continent": "Europe",
+      "num_athletes": 96,
+      "num_sports": 18,
+      "total_medals": 9,
+      "oof_pred": 13.1054,
+      "residual": -4.1054
+    },
+    {
+      "country_code": "RWA",
+      "country": "Rwanda",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0929,
+      "residual": -0.0929
+    },
+    {
+      "country_code": "LCA",
+      "country": "Saint Lucia",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 2,
+      "oof_pred": 0.0252,
+      "residual": 1.9748
+    },
+    {
+      "country_code": "SAM",
+      "country": "Samoa",
+      "continent": "Oceania",
+      "num_athletes": 24,
+      "num_sports": 9,
+      "total_medals": 0,
+      "oof_pred": 0.8024,
+      "residual": -0.8024
+    },
+    {
+      "country_code": "SMR",
+      "country": "San Marino",
+      "continent": "Europe",
+      "num_athletes": 5,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "STP",
+      "country": "Sao Tome & Principe",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "KSA",
+      "country": "Saudi Arabia",
+      "continent": "Asia",
+      "num_athletes": 8,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.4024,
+      "residual": -0.4024
+    },
+    {
+      "country_code": "SEN",
+      "country": "Senegal",
+      "continent": "Africa",
+      "num_athletes": 11,
+      "num_sports": 8,
+      "total_medals": 0,
+      "oof_pred": 0.0791,
+      "residual": -0.0791
+    },
+    {
+      "country_code": "SRB",
+      "country": "Serbia",
+      "continent": "Europe",
+      "num_athletes": 114,
+      "num_sports": 16,
+      "total_medals": 5,
+      "oof_pred": 9.2688,
+      "residual": -4.2688
+    },
+    {
+      "country_code": "SEY",
+      "country": "Seychelles",
+      "continent": "Africa",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.1986,
+      "residual": -0.1986
+    },
+    {
+      "country_code": "SLE",
+      "country": "Sierra Leone",
+      "continent": "Africa",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "SGP",
+      "country": "Singapore",
+      "continent": "Asia",
+      "num_athletes": 23,
+      "num_sports": 11,
+      "total_medals": 1,
+      "oof_pred": 1.2482,
+      "residual": -0.2482
+    },
+    {
+      "country_code": "SVK",
+      "country": "Slovakia",
+      "continent": "Europe",
+      "num_athletes": 28,
+      "num_sports": 13,
+      "total_medals": 1,
+      "oof_pred": 0.6409,
+      "residual": 0.3591
+    },
+    {
+      "country_code": "SLO",
+      "country": "Slovenia",
+      "continent": "Europe",
+      "num_athletes": 95,
+      "num_sports": 17,
+      "total_medals": 3,
+      "oof_pred": 4.3334,
+      "residual": -1.3334
+    },
+    {
+      "country_code": "SOL",
+      "country": "Solomon Islands",
+      "continent": "Oceania",
+      "num_athletes": 2,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.5018,
+      "residual": -0.5018
+    },
+    {
+      "country_code": "SOM",
+      "country": "Somalia",
+      "continent": "Africa",
+      "num_athletes": 1,
+      "num_sports": 1,
+      "total_medals": 0,
+      "oof_pred": 0.178,
+      "residual": -0.178
+    },
+    {
+      "country_code": "RSA",
+      "country": "South Africa",
+      "continent": "Africa",
+      "num_athletes": 141,
+      "num_sports": 24,
+      "total_medals": 6,
+      "oof_pred": 11.8744,
+      "residual": -5.8744
+    },
+    {
+      "country_code": "SSD",
+      "country": "South Sudan",
+      "continent": "Africa",
+      "num_athletes": 14,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 1.2456,
+      "residual": -1.2456
+    },
+    {
+      "country_code": "ESP",
+      "country": "Spain",
+      "continent": "Europe",
+      "num_athletes": 401,
+      "num_sports": 38,
+      "total_medals": 18,
+      "oof_pred": 42.5142,
+      "residual": -24.5142
+    },
+    {
+      "country_code": "SRI",
+      "country": "Sri Lanka",
+      "continent": "Asia",
+      "num_athletes": 6,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "SKN",
+      "country": "St Kitts and Nevis",
+      "continent": "North America",
+      "num_athletes": 3,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "VIN",
+      "country": "StVincent&Grenadines",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.2089,
+      "residual": -0.2089
+    },
+    {
+      "country_code": "SUD",
+      "country": "Sudan",
+      "continent": "Africa",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "SUR",
+      "country": "Suriname",
+      "continent": "South America",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "SWE",
+      "country": "Sweden",
+      "continent": "Europe",
+      "num_athletes": 125,
+      "num_sports": 21,
+      "total_medals": 11,
+      "oof_pred": 11.002,
+      "residual": -0.002
+    },
+    {
+      "country_code": "SUI",
+      "country": "Switzerland",
+      "continent": "Europe",
+      "num_athletes": 137,
+      "num_sports": 22,
+      "total_medals": 8,
+      "oof_pred": 12.0371,
+      "residual": -4.0371
+    },
+    {
+      "country_code": "SYR",
+      "country": "Syria",
+      "continent": "Asia",
+      "num_athletes": 6,
+      "num_sports": 6,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "TJK",
+      "country": "Tajikistan",
+      "continent": "Asia",
+      "num_athletes": 14,
+      "num_sports": 6,
+      "total_medals": 3,
+      "oof_pred": 0.0,
+      "residual": 3.0
+    },
+    {
+      "country_code": "TAN",
+      "country": "Tanzania",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "THA",
+      "country": "Thailand",
+      "continent": "Asia",
+      "num_athletes": 52,
+      "num_sports": 18,
+      "total_medals": 6,
+      "oof_pred": 2.3361,
+      "residual": 3.6639
+    },
+    {
+      "country_code": "TLS",
+      "country": "Timor-Leste",
+      "continent": "Other",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.2089,
+      "residual": -0.2089
+    },
+    {
+      "country_code": "TOG",
+      "country": "Togo",
+      "continent": "Africa",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "TGA",
+      "country": "Tonga",
+      "continent": "Oceania",
+      "num_athletes": 4,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0252,
+      "residual": -0.0252
+    },
+    {
+      "country_code": "TTO",
+      "country": "Trinidad and Tobago",
+      "continent": "North America",
+      "num_athletes": 17,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 1.2482,
+      "residual": -1.2482
+    },
+    {
+      "country_code": "TUN",
+      "country": "Tunisia",
+      "continent": "Africa",
+      "num_athletes": 26,
+      "num_sports": 15,
+      "total_medals": 3,
+      "oof_pred": 0.6398,
+      "residual": 2.3602
+    },
+    {
+      "country_code": "TKM",
+      "country": "Turkmenistan",
+      "continent": "Asia",
+      "num_athletes": 6,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "TUV",
+      "country": "Tuvalu",
+      "continent": "Oceania",
+      "num_athletes": 2,
+      "num_sports": 1,
+      "total_medals": 0,
+      "oof_pred": 0.0247,
+      "residual": -0.0247
+    },
+    {
+      "country_code": "TUR",
+      "country": "T\u00fcrkiye",
+      "continent": "Asia",
+      "num_athletes": 101,
+      "num_sports": 19,
+      "total_medals": 8,
+      "oof_pred": 6.8364,
+      "residual": 1.1636
+    },
+    {
+      "country_code": "UAE",
+      "country": "UA Emirates",
+      "continent": "Asia",
+      "num_athletes": 13,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.6398,
+      "residual": -0.6398
+    },
+    {
+      "country_code": "UGA",
+      "country": "Uganda",
+      "continent": "Africa",
+      "num_athletes": 25,
+      "num_sports": 4,
+      "total_medals": 2,
+      "oof_pred": 0.2101,
+      "residual": 1.7899
+    },
+    {
+      "country_code": "UKR",
+      "country": "Ukraine",
+      "continent": "Europe",
+      "num_athletes": 141,
+      "num_sports": 25,
+      "total_medals": 12,
+      "oof_pred": 13.1054,
+      "residual": -1.1054
+    },
+    {
+      "country_code": "USA",
+      "country": "United States",
+      "continent": "North America",
+      "num_athletes": 619,
+      "num_sports": 44,
+      "total_medals": 126,
+      "oof_pred": 105.43,
+      "residual": 20.57
+    },
+    {
+      "country_code": "URU",
+      "country": "Uruguay",
+      "continent": "South America",
+      "num_athletes": 27,
+      "num_sports": 9,
+      "total_medals": 0,
+      "oof_pred": 1.6831,
+      "residual": -1.6831
+    },
+    {
+      "country_code": "UZB",
+      "country": "Uzbekistan",
+      "continent": "Asia",
+      "num_athletes": 88,
+      "num_sports": 17,
+      "total_medals": 13,
+      "oof_pred": 2.965,
+      "residual": 10.035
+    },
+    {
+      "country_code": "VAN",
+      "country": "Vanuatu",
+      "continent": "Oceania",
+      "num_athletes": 6,
+      "num_sports": 5,
+      "total_medals": 0,
+      "oof_pred": 0.2192,
+      "residual": -0.2192
+    },
+    {
+      "country_code": "VEN",
+      "country": "Venezuela",
+      "continent": "South America",
+      "num_athletes": 31,
+      "num_sports": 10,
+      "total_medals": 0,
+      "oof_pred": 0.6398,
+      "residual": -0.6398
+    },
+    {
+      "country_code": "VIE",
+      "country": "Vietnam",
+      "continent": "Asia",
+      "num_athletes": 16,
+      "num_sports": 11,
+      "total_medals": 0,
+      "oof_pred": 0.5166,
+      "residual": -0.5166
+    },
+    {
+      "country_code": "IVB",
+      "country": "Virgin Islands, B",
+      "continent": "North America",
+      "num_athletes": 4,
+      "num_sports": 2,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    },
+    {
+      "country_code": "ISV",
+      "country": "Virgin Islands, US",
+      "continent": "North America",
+      "num_athletes": 5,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.1903,
+      "residual": -0.1903
+    },
+    {
+      "country_code": "YEM",
+      "country": "Yemen",
+      "continent": "Asia",
+      "num_athletes": 4,
+      "num_sports": 4,
+      "total_medals": 0,
+      "oof_pred": 0.0313,
+      "residual": -0.0313
+    },
+    {
+      "country_code": "ZAM",
+      "country": "Zambia",
+      "continent": "Africa",
+      "num_athletes": 31,
+      "num_sports": 5,
+      "total_medals": 1,
+      "oof_pred": 1.6831,
+      "residual": -0.6831
+    },
+    {
+      "country_code": "ZIM",
+      "country": "Zimbabwe",
+      "continent": "Africa",
+      "num_athletes": 7,
+      "num_sports": 3,
+      "total_medals": 0,
+      "oof_pred": 0.0,
+      "residual": 0.0
+    }
+  ]
+}
