@@ -34,6 +34,16 @@ python app.py
 To log predictions to W&B, run `wandb login`, then set `LOG_TO_WANDB=1`
 before starting the app (PowerShell: `$env:LOG_TO_WANDB="1"`).
 
+## Tests
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+The tests check the key figures, the filters, the prediction and the data files. GitHub
+Actions runs them on every pull request and on every push to `main`.
+
 ## Model
 
 Gradient boosting classifier that estimates an athlete's chance of winning a
@@ -67,6 +77,7 @@ future Games.
 - `models/`: saved model
 - `data/`: dataset, venue coordinates and photo credits
 - `docs/`: demo video and project report
+- `tests/`: automated tests
 
 ## Athlete photos
 
