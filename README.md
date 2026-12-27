@@ -18,7 +18,7 @@ prediction model tracked and monitored with Weights & Biases.
 - Global analysis: world map, medal hierarchy and grouped bars
 - Athletes: search, profile card with photo, age and gender distributions
 - Competition arena: schedule timelines and venue map
-- AI prediction: medal probability, explanation and user feedback
+- AI prediction: medal probability, explanation, "what if" curve and user feedback
 - Country medal predictor: delegation-level medal regression, what-if simulator, over/under-performance analysis
 
 ## Run locally
@@ -35,11 +35,15 @@ python app.py
 To log predictions to W&B, run `wandb login`, then set `LOG_TO_WANDB=1`
 before starting the app (PowerShell: `$env:LOG_TO_WANDB="1"`).
 
-To run the automated test suite:
+## Tests
 
 ```bash
-pytest -v
+pip install pytest
+python -m pytest
 ```
+
+The tests check the key figures, the filters, both models and the data files. GitHub
+Actions runs them on every push and every pull request.
 
 ## Model
 
